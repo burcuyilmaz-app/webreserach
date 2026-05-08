@@ -1,0 +1,3911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Shopping Race — A 2026 Industry Teardown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4efe5;
+  --paper-2: #ebe5d8;
+  --ink: #1a1814;
+  --ink-2: #3a362e;
+  --muted: #6b675d;
+  --rule: #d4cdbb;
+  --rule-soft: #e3ddcd;
+  --accent: #b54420;
+  --accent-soft: #f0d8c8;
+  --web: #1f3a5f;
+  --mobile: #b54420;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.container-wide {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* HERO */
+.hero {
+  border-bottom: 1px solid var(--rule);
+  padding: 48px 0 96px;
+  position: relative;
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding-bottom: 80px;
+}
+
+.hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-meta .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+
+.hero-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(48px, 9vw, 124px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+  margin-bottom: 28px;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.hero-sub {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 720px;
+  font-variation-settings: "opsz" 36;
+  margin-bottom: 56px;
+}
+
+.hero-divider {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.hero-byline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.hero-byline strong { color: var(--ink); font-weight: 500; }
+
+.hero-toc {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hero-toc a {
+  display: block;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.hero-toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.hero-toc .toc-num {
+  display: inline-block;
+  width: 32px;
+  color: var(--muted);
+}
+
+/* SECTIONS */
+section {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.section-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  border: 1px solid var(--accent);
+  padding: 4px 10px;
+}
+
+.section-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 96;
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent);
+}
+
+.section-intro {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 720px;
+  margin-bottom: 56px;
+  font-variation-settings: "opsz" 36;
+}
+
+p { margin-bottom: 1.2rem; max-width: 720px; }
+
+p strong { font-weight: 500; color: var(--ink); }
+
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* STATS GRID */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 64px;
+}
+
+.stat {
+  padding: 24px 20px;
+  border-right: 1px solid var(--rule);
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* KEY INSIGHTS */
+.insights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.insight {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.insight:last-child { border-bottom: none; }
+
+.insight-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--accent);
+  font-variation-settings: "opsz" 144;
+}
+
+.insight-body h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.insight-body p { font-size: 15px; color: var(--ink-2); margin: 0; }
+
+/* FIGURE */
+.figure {
+  margin: 64px 0;
+}
+
+.fig-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+
+.fig-label strong { color: var(--ink); font-weight: 500; }
+
+.fig-body {
+  background: var(--paper-2);
+  padding: 32px;
+  border: 1px solid var(--rule);
+}
+
+.fig-caption {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+/* CHART */
+.chart-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.chart-stat {
+  background: var(--paper);
+  padding: 16px;
+  border: 1px solid var(--rule);
+}
+
+.chart-stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.chart-stat-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.chart-legend-item { display: flex; align-items: center; gap: 8px; }
+.chart-legend-swatch { width: 14px; height: 14px; }
+
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 760px;
+  background: var(--paper);
+  padding: 16px;
+  border: 1px solid var(--rule);
+}
+
+/* MATRIX */
+.matrix-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.matrix-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.matrix-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+
+.matrix-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 200px repeat(13, minmax(0, 1fr));
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+
+.matrix-header { height: 80px; position: relative; }
+
+.matrix-header-cell {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-align: center;
+  align-self: end;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper-2);
+  letter-spacing: 0.04em;
+}
+
+.matrix-header-spacer {
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper-2);
+}
+
+.matrix-cat-row {
+  grid-column: 1 / -1;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 18px 12px 8px;
+  background: var(--paper-2);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.matrix-feat-label {
+  font-size: 13px;
+  color: var(--ink);
+  padding: 11px 12px 11px 8px;
+  line-height: 1.3;
+  border-bottom: 1px solid var(--rule-soft);
+  font-weight: 400;
+}
+
+.matrix-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--rule-soft);
+  border-left: 1px solid var(--rule-soft);
+}
+
+.matrix-bar {
+  display: flex;
+  gap: 2px;
+  width: 24px;
+  height: 11px;
+}
+
+.matrix-seg {
+  flex: 1;
+  background: var(--rule-soft);
+}
+
+.matrix-seg.on-w { background: var(--web); }
+.matrix-seg.on-m { background: var(--mobile); }
+
+.matrix-row.hidden, .matrix-cat-row.hidden { display: none; }
+
+.matrix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.matrix-legend-item { display: flex; align-items: center; gap: 8px; }
+.matrix-mini-bar { display: flex; gap: 2px; width: 24px; height: 11px; }
+.matrix-mini-seg { flex: 1; }
+
+/* PLAYER NAV */
+.player-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 64px;
+}
+
+.player-nav a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--ink-2);
+  padding: 14px 12px;
+  border-right: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.player-nav a:hover { background: var(--ink); color: var(--paper); }
+
+.player-nav-num {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+/* PLAYER CARDS */
+.player {
+  margin-bottom: 64px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+
+.player-header {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.player-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--accent);
+  font-variation-settings: "opsz" 144;
+}
+
+.player-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  font-variation-settings: "opsz" 96;
+}
+
+.player-tagline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.player-snapshot {
+  background: var(--paper-2);
+  padding: 20px 24px;
+  border-left: 3px solid var(--accent);
+  margin-bottom: 32px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.player-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.tag.web { color: var(--web); border-color: var(--web); }
+.tag.mobile { color: var(--mobile); border-color: var(--mobile); }
+.tag.both { color: var(--ink); border-color: var(--ink); background: var(--paper-2); }
+
+.player-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.platform {
+  background: var(--paper-2);
+  padding: 24px;
+  border: 1px solid var(--rule);
+}
+
+.platform-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.platform-label.web-label { color: var(--web); }
+.platform-label.mobile-label { color: var(--mobile); }
+
+.platform-label .swatch {
+  width: 10px;
+  height: 10px;
+}
+
+.platform-label.web-label .swatch { background: var(--web); }
+.platform-label.mobile-label .swatch { background: var(--mobile); }
+
+.platform h4 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 16px 0 8px;
+}
+
+.platform h4:first-of-type { margin-top: 0; }
+
+.platform ul {
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.platform li {
+  padding: 3px 0;
+  position: relative;
+  padding-left: 14px;
+}
+
+.platform li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.platform li strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.delta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 32px;
+}
+
+.delta-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.delta-table th.web-col { color: var(--web); }
+.delta-table th.mobile-col { color: var(--mobile); }
+
+.delta-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.delta-table tr td:first-child {
+  font-weight: 500;
+  color: var(--ink);
+  width: 30%;
+}
+
+.delta-table tr:hover td { background: var(--paper-2); }
+
+.notes-block {
+  background: var(--paper);
+  padding: 0;
+  margin-bottom: 32px;
+}
+
+.notes-block h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-variation-settings: "opsz" 36;
+}
+
+.notes-block ul {
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.notes-block li {
+  padding: 6px 0;
+  position: relative;
+  padding-left: 20px;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.notes-block li:last-child { border-bottom: none; }
+
+.notes-block li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* PATTERNS */
+.pattern {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pattern:last-child { border-bottom: none; }
+
+.pattern-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--ink-2);
+  font-variation-settings: "opsz" 144;
+}
+
+.pattern-body h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 72;
+}
+
+.pattern-body p { font-size: 15px; color: var(--ink-2); }
+
+.pattern-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.pattern-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--ink);
+}
+
+.pattern-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.pattern-table tr td:first-child { font-weight: 500; color: var(--ink); width: 38%; }
+
+/* RECOMMENDATIONS */
+.rec {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rec:last-child { border-bottom: none; }
+
+.rec-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rec-body h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.rec-body p { font-size: 14px; color: var(--ink-2); margin: 0; }
+
+/* PULL QUOTE */
+.pullquote {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1.3;
+  color: var(--ink);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 40px 0;
+  margin: 48px 0;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.015em;
+}
+
+.pullquote::before { content: '"'; color: var(--accent); margin-right: 4px; }
+.pullquote::after { content: '"'; color: var(--accent); }
+
+/* FOOTER */
+footer {
+  padding: 64px 0 96px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+footer .container { color: var(--paper); }
+
+footer h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  margin-bottom: 24px;
+  font-variation-settings: "opsz" 72;
+}
+
+footer p { font-size: 13px; line-height: 1.7; color: var(--paper-2); max-width: 760px; margin-bottom: 16px; }
+
+footer .footer-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border-top: 1px solid #3a362e;
+  padding-top: 24px;
+  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* GLOSSARY */
+.glossary-cat { margin-bottom: 56px; }
+.glossary-cat:last-child { margin-bottom: 0; }
+.glossary-cat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.glossary-cat-head h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 72;
+}
+.glossary-cat-head .count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.glossary-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  row-gap: 0;
+}
+.glossary-item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.glossary-item h4 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: -0.005em;
+}
+.glossary-item .def {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+  max-width: none;
+}
+.glossary-item .example {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-soft);
+  max-width: none;
+}
+.glossary-item .ex-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-right: 6px;
+  font-weight: 500;
+}
+
+/* MOCKUP */
+.mockup-figure { background: var(--paper-2); padding: 32px; border: 1px solid var(--rule); }
+.mk-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; }
+.mk-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.mk-label .platform { color: var(--ink); font-weight: 500; }
+.mk-label .dim { color: var(--muted); }
+.mk-browser { background: #ffffff; border-radius: 8px; border: 1px solid var(--rule); overflow: hidden; }
+.mk-bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #f5f1e8; border-bottom: 0.5px solid var(--rule-soft); }
+.mk-dots { display: flex; gap: 4px; }
+.mk-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(26,24,20,0.2); }
+.mk-url { flex: 1; font-size: 10px; padding: 3px 8px; background: #ffffff; border-radius: 4px; color: var(--muted); border: 0.5px solid var(--rule-soft); font-family: 'IBM Plex Mono', monospace; }
+.mk-body { display: grid; grid-template-columns: 56px 1fr 140px; height: 340px; }
+.mk-side { background: #faf7f0; padding: 8px 4px; border-right: 0.5px solid var(--rule-soft); font-size: 9px; color: var(--muted); line-height: 1.4; }
+.mk-side-item { padding: 5px 4px; margin-bottom: 2px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-side-item.active { background: rgba(31,58,95,0.12); color: var(--ink); font-weight: 500; }
+.mk-chat { padding: 12px 10px; overflow: hidden; font-size: 11px; line-height: 1.45; background: #ffffff; }
+.mk-q { background: #f5f1e8; padding: 6px 9px; border-radius: 12px; margin-bottom: 10px; font-size: 10px; color: var(--ink); display: inline-block; max-width: 92%; }
+.mk-a { color: var(--ink); margin-bottom: 8px; font-size: 10px; }
+.mk-prods { display: grid; gap: 6px; margin-top: 6px; }
+.mk-prod { display: grid; grid-template-columns: 28px 1fr; gap: 6px; align-items: center; padding: 6px; border: 0.5px solid var(--rule-soft); border-radius: 6px; }
+.mk-prod.selected { border-color: var(--web); background: #e8eef5; }
+.mk-pimg { width: 28px; height: 28px; background: #f5f1e8; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); }
+.mk-pname { font-size: 10px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+.mk-pprice { font-size: 9px; color: var(--muted); }
+.mk-detail { background: #faf7f0; border-left: 0.5px solid var(--rule-soft); padding: 12px 10px; font-size: 10px; }
+.mk-detail-head { font-size: 11px; font-weight: 500; margin-bottom: 8px; line-height: 1.2; color: var(--ink); }
+.mk-detail-img { background: #ffffff; height: 50px; border-radius: 4px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); }
+.mk-retailer { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 0.5px solid var(--rule-soft); font-size: 9px; color: var(--ink-2); }
+.mk-retailer:last-child { border-bottom: none; }
+.mk-buy { font-size: 9px; padding: 2px 7px; background: var(--ink); color: var(--paper); border-radius: 3px; font-weight: 500; }
+.mk-phone { background: #ffffff; border-radius: 24px; border: 2px solid var(--ink); padding: 4px; max-width: 240px; margin: 0 auto; }
+.mk-screen { background: #ffffff; border-radius: 18px; overflow: hidden; height: 380px; display: flex; flex-direction: column; position: relative; }
+.mk-status { display: flex; justify-content: space-between; padding: 6px 14px 4px; font-size: 9px; font-weight: 500; color: var(--ink); }
+.mk-mhead { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-bottom: 0.5px solid var(--rule-soft); font-size: 11px; font-weight: 500; color: var(--ink); }
+.mk-mchat { flex: 1; padding: 10px 12px; overflow: hidden; font-size: 10px; line-height: 1.4; }
+.mk-mq { background: #f5f1e8; padding: 6px 10px; border-radius: 14px; margin-bottom: 8px; font-size: 10px; max-width: 85%; margin-left: auto; color: var(--ink); }
+.mk-ma { font-size: 10px; margin-bottom: 8px; line-height: 1.4; color: var(--ink); }
+.mk-mprods { display: grid; gap: 5px; }
+.mk-mprod { display: grid; grid-template-columns: 24px 1fr auto; gap: 6px; align-items: center; padding: 5px; border: 0.5px solid var(--rule-soft); border-radius: 5px; }
+.mk-mpimg { width: 24px; height: 24px; background: #f5f1e8; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted); }
+.mk-mpname { font-size: 9px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+.mk-mpprice { font-size: 9px; color: var(--muted); }
+.mk-sheet { position: absolute; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 0.5px solid var(--rule); border-radius: 16px 16px 0 0; padding: 10px 12px; }
+.mk-handle { width: 32px; height: 3px; background: var(--rule); border-radius: 2px; margin: 0 auto 8px; }
+.mk-sheet-name { font-size: 11px; font-weight: 500; margin-bottom: 6px; color: var(--ink); }
+.mk-sheet-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; font-size: 9px; color: var(--ink-2); }
+.mk-callouts { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mk-callout { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 16px; background: var(--paper); border: 1px solid var(--rule-soft); font-size: 13px; line-height: 1.55; }
+.mk-cnum { width: 24px; height: 24px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; font-family: 'IBM Plex Mono', monospace; }
+.mk-callout strong { font-weight: 500; color: var(--ink); }
+.mk-callout span:last-child { color: var(--ink-2); }
+
+/* SUBHEAD (inside sections) */
+.subhead {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 56px 0 16px;
+  font-variation-settings: "opsz" 72;
+  color: var(--ink);
+}
+.subhead:first-child { margin-top: 0; }
+.subhead em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+.subhead-intro {
+  margin-bottom: 28px;
+  max-width: 720px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+/* SURFACES */
+.surfaces-list {
+  border-top: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+.surface {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.surface-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--accent);
+  font-variation-settings: "opsz" 144;
+}
+.surface-body h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 72;
+  color: var(--ink);
+}
+.surface-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dotted var(--rule);
+}
+.surface-body p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: none;
+  margin-bottom: 12px;
+}
+.surface-body p strong {
+  font-weight: 500;
+  color: var(--ink);
+  display: inline;
+}
+.horizon {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 16px 20px;
+  background: var(--paper-2);
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  margin-top: 14px;
+  font-variation-settings: "opsz" 36;
+}
+.horizon-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+.surfaces-future {
+  margin-bottom: 56px;
+  font-size: 14px;
+  color: var(--muted);
+  padding-left: 20px;
+  border-left: 2px solid var(--rule);
+  max-width: 720px;
+}
+
+/* FEATURE-ACROSS-SURFACES TABLE */
+.fas-table {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  margin-bottom: 24px;
+}
+.fas-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.fas-row:last-child { border-bottom: none; }
+.fas-surface {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 18px 20px;
+  background: var(--paper-2);
+  border-right: 1px solid var(--rule-soft);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+.fas-cell {
+  padding: 18px 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.fas-cell strong { font-weight: 500; color: var(--ink); }
+.fas-note {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 56px;
+  font-variation-settings: "opsz" 36;
+}
+
+/* STAGES */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 32px;
+}
+.stage {
+  padding: 28px 24px;
+  border-right: 1px solid var(--rule);
+}
+.stage:last-child { border-right: none; }
+.stage-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.stage-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  font-variation-settings: "opsz" 96;
+  color: var(--ink);
+}
+.stage-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 18px;
+}
+.stage-examples {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top: 1px dotted var(--rule);
+  padding-top: 12px;
+  line-height: 1.5;
+}
+
+/* LAUNCH CHRONOLOGY */
+.chrono {
+  border-top: 1px solid var(--ink);
+  margin-bottom: 64px;
+}
+.chrono-cat {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.chrono-cat-head {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.chrono-cat-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding-top: 8px;
+  font-weight: 500;
+}
+.chrono-cat-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 72;
+  margin-bottom: 6px;
+}
+.chrono-cat-desc {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  max-width: 720px;
+  margin: 0;
+}
+.chrono-players {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+}
+.chrono-player-list { display: grid; gap: 0; }
+.chrono-player {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+.chrono-player:last-child { border-bottom: none; }
+.chrono-player-meta { line-height: 1.4; }
+.chrono-player-name {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+}
+.chrono-player-dates {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 3px;
+}
+.chrono-player-why {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 0;
+  max-width: none;
+}
+.chrono-pattern {
+  margin-top: 32px;
+  padding: 28px 32px;
+  background: var(--paper-2);
+  border-left: 3px solid var(--accent);
+}
+.chrono-pattern h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.chrono-pattern p {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-variation-settings: "opsz" 36;
+  margin-bottom: 12px;
+  max-width: none;
+}
+.chrono-pattern p:last-child { margin-bottom: 0; }
+
+/* PRINT */
+@media print {
+  body { background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hero { padding: 32px 0 48px; page-break-after: always; }
+  section { padding: 48px 0; page-break-before: auto; page-break-inside: auto; }
+  .section-header { page-break-after: avoid; }
+  .insight, .pattern, .surface, .stage, .player, .rec, .glossary-item, .chrono-cat, .q { page-break-inside: avoid; }
+  .figure, .mockup-figure, .fas-table, .stages, .surfaces-list { page-break-inside: avoid; }
+  .player-nav, .matrix-filters { page-break-inside: avoid; }
+  .pullquote { page-break-inside: avoid; }
+  .player-header, .surface-body, .insight-body, .rec-body { page-break-after: avoid; }
+  h2, h3, h4 { page-break-after: avoid; }
+  .chart-wrap { height: 700px; }
+  a { color: var(--accent); text-decoration: none; }
+  footer { page-break-before: auto; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .container, .container-wide { padding: 0 20px; }
+  .hero { padding: 32px 0 64px; }
+  .hero-divider { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-stats { grid-template-columns: repeat(2, 1fr); }
+  .player-grid { grid-template-columns: 1fr; }
+  .player-nav { grid-template-columns: repeat(2, 1fr); }
+  .matrix-grid { grid-template-columns: 130px repeat(13, minmax(0, 1fr)); font-size: 10px; }
+  .matrix-header-cell { font-size: 8px; padding-bottom: 6px; }
+  .matrix-feat-label { font-size: 11px; padding: 8px 6px 8px 4px; }
+  .matrix-bar { width: 16px; height: 8px; }
+  .pullquote { font-size: 22px; padding: 24px 0; }
+  .insight, .pattern { grid-template-columns: 50px 1fr; gap: 16px; }
+  .insight-num, .pattern-num { font-size: 36px; }
+  .stat-num { font-size: 44px; }
+  section { padding: 64px 0; }
+  .glossary-items { grid-template-columns: 1fr; column-gap: 0; }
+  .mk-grid { grid-template-columns: 1fr; gap: 32px; }
+  .mk-callouts { grid-template-columns: 1fr; }
+  .mk-body { grid-template-columns: 44px 1fr 110px; }
+  .surface { grid-template-columns: 50px 1fr; gap: 16px; padding: 28px 0; }
+  .surface-num { font-size: 36px; }
+  .surface-body h3 { font-size: 22px; }
+  .stages { grid-template-columns: 1fr; }
+  .stage { border-right: none; border-bottom: 1px solid var(--rule); padding: 22px 16px; }
+  .stage:last-child { border-bottom: none; }
+  .stage-name { font-size: 26px; }
+  .fas-row { grid-template-columns: 1fr; }
+  .fas-surface { border-right: none; border-bottom: 1px solid var(--rule-soft); padding: 12px 16px; }
+  .fas-cell { padding: 14px 16px; font-size: 13px; }
+  .subhead { font-size: 20px; margin: 40px 0 14px; }
+  .chrono-cat-head, .chrono-players { grid-template-columns: 50px 1fr; gap: 14px; }
+  .chrono-player { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
+  .chrono-player-dates { margin-bottom: 4px; }
+  .chrono-pattern { padding: 20px 22px; }
+  .chrono-pattern p { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container-wide">
+    <div class="hero-meta">
+      <span><span class="dot"></span>Industry teardown · May 2026</span>
+      <span>Vol. 01 / Issue 01</span>
+    </div>
+    <h1 class="hero-title">The AI<br>Shopping <em>Race</em></h1>
+    <p class="hero-sub">A teardown of how thirteen AI assistants split between web and mobile — and what their feature gaps reveal about who's competing for the next decade of commerce.</p>
+    <div class="hero-divider">
+      <div class="hero-byline">
+        <strong>Coverage</strong><br>
+        <em>General-purpose</em>: ChatGPT · Perplexity · Comet · ChatGPT Atlas · Gemini · Amazon Rufus · Daydream · Phia · Klarna · Honey · Microsoft Copilot · Shop.app · Claude in Chrome<br>
+        <em>Retailer-built</em>: Walmart Sparky · Home Depot Magic Apron · Lowe's Mylow · Target AI · Ask Instacart
+      </div>
+      <nav class="hero-toc">
+        <a href="#executive"><span class="toc-num">01</span>Executive summary</a>
+        <a href="#benchmark"><span class="toc-num">02</span>Adoption benchmark</a>
+        <a href="#matrix"><span class="toc-num">03</span>The full matrix</a>
+        <a href="#glossary"><span class="toc-num">04</span>Feature glossary</a>
+        <a href="#anatomy"><span class="toc-num">05</span>Anatomy of one player</a>
+        <a href="#players"><span class="toc-num">06</span>Player teardowns</a>
+        <a href="#patterns"><span class="toc-num">07</span>Six patterns</a>
+        <a href="#agentic"><span class="toc-num">08</span>The agentic horizon</a>
+        <a href="#recs"><span class="toc-num">09</span>Recommendations</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- 01 EXECUTIVE -->
+<section id="executive">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Executive <em>summary</em></h2>
+    </div>
+    <p class="section-intro">The web vs mobile split in AI shopping is sharper than the pricing wars suggest. Players are taking radically different bets on which surface owns the customer.</p>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">13</div>
+        <div class="stat-label">Players<br>analyzed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">26</div>
+        <div class="stat-label">Distinct features<br>tracked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Web-exclusive<br>capabilities</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Mobile-exclusive<br>capabilities</div>
+      </div>
+    </div>
+
+    <div class="insights">
+      <div class="insight">
+        <div class="insight-num">01</div>
+        <div class="insight-body">
+          <h3>Convergence is real but uneven</h3>
+          <p>Chat composer, account memory, wishlists, and comparison tables are now table stakes — supported on both platforms by 11+ of 13 players. But "comparison tables" hides a quality gap: on web they're full-width and dense; on mobile they're horizontally scrollable and lose attributes.</p>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-num">02</div>
+        <div class="insight-body">
+          <h3>The web-only cluster requires browser permissions</h3>
+          <p>Eight features — browser sidebar, hover citations, multi-tab, highlight-to-ask, omnibox AI, agentic form-fill, auto-pop at checkout, floating overlay on retail sites — share one property: iOS and Android sandbox them into oblivion. This is why Comet, Atlas, Edge Copilot, Gemini in Chrome, and Claude in Chrome all converged on browser-as-platform.</p>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-num">03</div>
+        <div class="insight-body">
+          <h3>Mobile-only features are OS-vendor-specific</h3>
+          <p>Push notifications hit 13/13 players. But Apple Visual Intelligence, default OS assistant, barcode scanning, and screenshot share-extensions all depend on platform-vendor APIs. Daydream's iOS-only bet works because they doubled down on Apple Visual Intelligence; cross-platform players hedge.</p>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-num">04</div>
+        <div class="insight-body">
+          <h3>Agentic checkout has split into three architectures</h3>
+          <p>"In-chat" (ChatGPT, Perplexity, Klarna, Shop, Walmart-in-Gemini), "browser-agent form-fill" (Comet, Atlas, Edge, Claude in Chrome), and "conditional / price-trigger" (Google, Amazon). Almost no one does all three. The category hasn't picked a winner.</p>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-num">05</div>
+        <div class="insight-body">
+          <h3>The most mobile-skewed players are verticals</h3>
+          <p>Phia (fashion), Daydream (fashion), and Klarna (BNPL/discovery) all have richer mobile than web — because their entry-point bet is the inspiration capture moment (camera, screenshot, in-store barcode), which is intrinsically mobile.</p>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-num">06</div>
+        <div class="insight-body">
+          <h3>Cross-platform parity is itself a moat</h3>
+          <p>Only 4-5 players have achieved meaningful web/mobile parity: ChatGPT, Perplexity, Gemini, Amazon Rufus, Klarna. Single-surface players (Phia on Chrome+iOS, Honey on Chrome, Claude on Chrome only) trade reach for depth.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      Gemini is the only player with full-stack control over the model, the search engine, the browser, and a major mobile OS — every other player must concede surfaces.
+    </div>
+  </div>
+</section>
+
+<!-- 02 BENCHMARK -->
+<section id="benchmark">
+  <div class="container-wide">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Adoption <em>benchmark</em></h2>
+    </div>
+    <div class="container" style="padding: 0;">
+      <p class="section-intro">Across all 13 players, here's what's supported on each platform — sorted by the gap between web and mobile.</p>
+    </div>
+
+    <div class="figure">
+      <div class="fig-label">
+        <span><strong>Figure 01</strong> · Feature support across 13 AI shopping assistants</span>
+        <span>Bar chart · interactive tooltips</span>
+      </div>
+      <div class="fig-body">
+        <div class="chart-stats">
+          <div class="chart-stat">
+            <div class="chart-stat-label">Players</div>
+            <div class="chart-stat-num">13</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-label">Features tracked</div>
+            <div class="chart-stat-num">26</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-label">Web-only</div>
+            <div class="chart-stat-num">8</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-label">Mobile-only</div>
+            <div class="chart-stat-num">6</div>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span class="chart-legend-item"><span class="chart-legend-swatch" style="background: var(--web);"></span>Web support</span>
+          <span class="chart-legend-item"><span class="chart-legend-swatch" style="background: var(--mobile);"></span>Mobile support</span>
+          <span style="margin-left: auto;">Count of supporting players, out of 13</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="adoption-chart" role="img" aria-label="Bar chart showing web and mobile feature support across 13 AI shopping assistants. Web-skewed features at top, universal in middle, mobile-skewed at bottom.">Feature adoption: chat composer 13 web 13 mobile, browser sidebar 8 web 0 mobile, push notifications 0 web 13 mobile.</canvas>
+        </div>
+      </div>
+      <p class="fig-caption">Features cluster into three bands. Top: web-skewed (browser-only affordances like sidebars, hover citations, multi-tab). Middle: universal (chat, memory, wishlists, comparison tables). Bottom: mobile-skewed (push, camera, barcode, OS assistant integrations).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MATRIX -->
+<section id="matrix">
+  <div class="container-wide">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">The full <em>matrix</em></h2>
+    </div>
+    <div class="container" style="padding: 0;">
+      <p class="section-intro">Every player by every feature. Each cell shows two stripes — blue if web supports it, orange if mobile does. Use the filters to narrow by category.</p>
+    </div>
+
+    <div class="figure">
+      <div class="fig-label">
+        <span><strong>Figure 02</strong> · Feature support matrix</span>
+        <span>Interactive · click to filter</span>
+      </div>
+      <div class="fig-body">
+        <div class="matrix-filters" id="matrix-filters">
+          <button class="matrix-btn active" data-cat="all">All categories</button>
+          <button class="matrix-btn" data-cat="entry">Entry points</button>
+          <button class="matrix-btn" data-cat="ui">UI elements</button>
+          <button class="matrix-btn" data-cat="action">Action capabilities</button>
+          <button class="matrix-btn" data-cat="persist">Persistence</button>
+        </div>
+        <div class="matrix-grid" id="matrix-grid"></div>
+        <div class="matrix-legend">
+          <span class="matrix-legend-item">
+            <span class="matrix-mini-bar"><span class="matrix-mini-seg" style="background: var(--web);"></span><span class="matrix-mini-seg" style="background: var(--rule-soft);"></span></span>Web only
+          </span>
+          <span class="matrix-legend-item">
+            <span class="matrix-mini-bar"><span class="matrix-mini-seg" style="background: var(--rule-soft);"></span><span class="matrix-mini-seg" style="background: var(--mobile);"></span></span>Mobile only
+          </span>
+          <span class="matrix-legend-item">
+            <span class="matrix-mini-bar"><span class="matrix-mini-seg" style="background: var(--web);"></span><span class="matrix-mini-seg" style="background: var(--mobile);"></span></span>Both platforms
+          </span>
+          <span class="matrix-legend-item">
+            <span class="matrix-mini-bar"><span class="matrix-mini-seg" style="background: var(--rule-soft);"></span><span class="matrix-mini-seg" style="background: var(--rule-soft);"></span></span>Not supported
+          </span>
+        </div>
+      </div>
+      <p class="fig-caption">Player abbreviations: GPT=ChatGPT, Pplx=Perplexity, Cmt=Comet, Atl=Atlas, Gmn=Gemini, Rfs=Rufus, DD=Daydream, Pha=Phia, Klr=Klarna, Hny=Honey, MS=Microsoft Copilot, Shp=Shop.app, Cld=Claude in Chrome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 GLOSSARY -->
+<section id="glossary">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Feature <em>glossary</em></h2>
+    </div>
+    <p class="section-intro">What each row in the matrix actually means in practice — with concrete examples of where you'd see it.</p>
+
+    <div class="glossary-cat">
+      <div class="glossary-cat-head">
+        <h3>Entry points</h3>
+        <span class="count">13 features · how users invoke the AI</span>
+      </div>
+      <div class="glossary-items">
+
+        <div class="glossary-item">
+          <h4>Chat composer / text input</h4>
+          <p class="def">The standard text input where you type a shopping query.</p>
+          <p class="example"><span class="ex-label">Example</span>Typing "best noise-cancelling headphones under $200" into ChatGPT or Perplexity's main search box.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Voice input</h4>
+          <p class="def">Speak your query instead of typing.</p>
+          <p class="example"><span class="ex-label">Example</span>Holding the mic button in the Klarna app to ask "find me running shoes under $100."</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Image upload</h4>
+          <p class="def">Attach a photo of a product to start the search.</p>
+          <p class="example"><span class="ex-label">Example</span>Dropping a screenshot of a dress into Perplexity's chat to find similar items, or ChatGPT identifying a shirt from an uploaded photo.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Live camera input</h4>
+          <p class="def">Open the camera in real time, point at something physical, and ask the AI about it.</p>
+          <p class="example"><span class="ex-label">Example</span>ChatGPT's voice mode where you can show your camera feed; Amazon Lens Live; Klarna Shopping Lens identifying an item in a store.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Browser sidebar</h4>
+          <p class="def">A persistent AI panel that docks to the side of any webpage you visit.</p>
+          <p class="example"><span class="ex-label">Example</span>Edge Copilot's sidebar opens beside the page you're reading; Comet's sidecar travels across all sites; Claude in Chrome's tab-aware panel.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Address bar / omnibox AI</h4>
+          <p class="def">Type your query directly into the URL bar and get an AI answer instead of a search results page.</p>
+          <p class="example"><span class="ex-label">Example</span>Atlas's new tab page where the URL bar IS the chat box; Chrome with Gemini omnibox prompts that route to AI Mode.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Highlight-to-ask</h4>
+          <p class="def">Select text anywhere on a webpage and invoke the AI about that selection.</p>
+          <p class="example"><span class="ex-label">Example</span>Atlas's cursor highlighting feature — select an unfamiliar term and ChatGPT explains it; Claude in Chrome's "ask about this" on highlighted text.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Floating overlay (retail sites)</h4>
+          <p class="def">A button that appears on third-party retailer sites, layered on top of their existing UI.</p>
+          <p class="example"><span class="ex-label">Example</span>Phia's "Should I Buy This?" button that auto-appears on 40,000+ shopping sites whenever you view a product page.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Auto-pop at checkout</h4>
+          <p class="def">A browser extension that automatically opens when you reach a merchant's checkout page.</p>
+          <p class="example"><span class="ex-label">Example</span>Honey opens its coupon-test panel right at checkout; Klarna prompts BNPL options at participating retailers.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>WhatsApp / SMS messaging</h4>
+          <p class="def">Message the AI through a messaging app instead of opening the AI's own app.</p>
+          <p class="example"><span class="ex-label">Example</span>ChatGPT through WhatsApp at 1-800-CHATGPT; Microsoft Copilot through WhatsApp messaging in supported regions.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Default OS assistant</h4>
+          <p class="def">The AI replaces Siri or Google Assistant as the system-level voice assistant.</p>
+          <p class="example"><span class="ex-label">Example</span>Setting Gemini as your default assistant on Android; ChatGPT through Siri on iOS 26's Apple Intelligence.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Apple Visual Intelligence</h4>
+          <p class="def">A system-level "Ask [app]" option that surfaces on screenshots and photos without opening the app first.</p>
+          <p class="example"><span class="ex-label">Example</span>Take a photo of someone's outfit, tap "Ask Daydream" in iOS 26's Visual Intelligence sheet — Daydream returns matching items without you ever opening the app.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Barcode scanner</h4>
+          <p class="def">Scan a UPC or barcode in a physical store to compare prices and reviews online.</p>
+          <p class="example"><span class="ex-label">Example</span>Klarna's in-app barcode scanner pulls up customer reviews, color variants, and online prices for the item you're holding.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="glossary-cat">
+      <div class="glossary-cat-head">
+        <h3>UI elements</h3>
+        <span class="count">5 features · how the AI presents results</span>
+      </div>
+      <div class="glossary-items">
+
+        <div class="glossary-item">
+          <h4>Comparison tables full-width</h4>
+          <p class="def">Multi-product, multi-attribute comparison tables that span the full width of the screen.</p>
+          <p class="example"><span class="ex-label">Example</span>ChatGPT's shopping research producing a 4-column comparison of headphones with rows for noise level, battery life, weight, and price.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Side-by-side product detail panel</h4>
+          <p class="def">A persistent panel that shows the selected product's full details — multiple retailers, prices, reviews — alongside the chat.</p>
+          <p class="example"><span class="ex-label">Example</span>ChatGPT web shows a right-side panel with Amazon, Best Buy, and Walmart prices when you click a product card.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Discover / personalized feed</h4>
+          <p class="def">A scrollable feed of AI-recommended products you didn't ask for.</p>
+          <p class="example"><span class="ex-label">Example</span>Klarna's TikTok-style shopping feed; Amazon's Rufus-personalized homepage; Daydream's Discover tab with daily fashion suggestions.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Hover citation previews</h4>
+          <p class="def">Mouse over a source link to see a preview of the cited content without clicking through.</p>
+          <p class="example"><span class="ex-label">Example</span>Hovering over a Reddit citation in ChatGPT's response shows the actual review snippet as a tooltip.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Universal Shopping tab</h4>
+          <p class="def">A dedicated "Shopping" tab in the search results UI, alongside Web, Images, Videos.</p>
+          <p class="example"><span class="ex-label">Example</span>Perplexity's universal tabs row that includes Shopping; Google AI Mode's Shopping tab on every results page.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="glossary-cat">
+      <div class="glossary-cat-head">
+        <h3>Action capabilities</h3>
+        <span class="count">5 features · what the AI can do for you</span>
+      </div>
+      <div class="glossary-items">
+
+        <div class="glossary-item">
+          <h4>In-chat checkout</h4>
+          <p class="def">Complete a purchase without leaving the AI's interface.</p>
+          <p class="example"><span class="ex-label">Example</span>Perplexity's "Instant Buy" button uses PayPal to complete the transaction inline; Klarna's BNPL checkout completes from chat.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Agentic form-fill checkout</h4>
+          <p class="def">The AI navigates the merchant's site and fills out the checkout form on your behalf.</p>
+          <p class="example"><span class="ex-label">Example</span>Comet Agent adds items to a Wayfair cart and walks through checkout; Atlas Agent Mode builds a grocery order from a recipe.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Conditional / price-trigger buy</h4>
+          <p class="def">Set a target price; the AI buys automatically when conditions are met.</p>
+          <p class="example"><span class="ex-label">Example</span>Telling Google AI Mode "buy this Wayfair chair if it drops below $300"; Amazon Scheduled Actions for predictable refills.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Multi-tab synthesis</h4>
+          <p class="def">The AI reads multiple open browser tabs and synthesizes information across them.</p>
+          <p class="example"><span class="ex-label">Example</span>Atlas comparing three laptop product pages you have open; Comet creating a comparison table from your open shopping tabs.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Coupon auto-apply</h4>
+          <p class="def">At checkout, the extension tests every available coupon and applies the best one.</p>
+          <p class="example"><span class="ex-label">Example</span>Honey's signature feature — testing all known coupons in seconds at the merchant's checkout page; Klarna's similar function in their browser extension.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="glossary-cat">
+      <div class="glossary-cat-head">
+        <h3>Persistence</h3>
+        <span class="count">3 features · what carries between sessions</span>
+      </div>
+      <div class="glossary-items">
+
+        <div class="glossary-item">
+          <h4>Account memory</h4>
+          <p class="def">The AI remembers what you've discussed, bought, and preferred across sessions.</p>
+          <p class="example"><span class="ex-label">Example</span>ChatGPT remembering you have a small apartment when recommending a vacuum; Daydream's Style Passport tracking your size, brand affinities, and price sensitivity.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Wishlists / saved items</h4>
+          <p class="def">Save products to look at later, often with cross-device sync and price-drop alerts.</p>
+          <p class="example"><span class="ex-label">Example</span>Phia's Droplist of items with price-drop alerts; Klarna's saved items synced between extension and app; Honey's Droplist.</p>
+        </div>
+
+        <div class="glossary-item">
+          <h4>Push notifications</h4>
+          <p class="def">Mobile alerts for price drops, restocks, and agentic checkout completions.</p>
+          <p class="example"><span class="ex-label">Example</span>Daydream notifying you when a saved item drops in price; Amazon Rufus alerting you when a scheduled action completes a purchase on your behalf.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 05 ANATOMY -->
+<section id="anatomy">
+  <div class="container-wide">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Anatomy of <em>one player</em></h2>
+    </div>
+    <div class="container" style="padding: 0;">
+      <p class="section-intro">Same query, two surfaces. ChatGPT's shopping research compresses from web's three-zone layout into a single-column mobile view with a bottom-sheet modal — a useful ground-truth for what the matrix actually means in practice.</p>
+    </div>
+
+    <div class="figure">
+      <div class="fig-label">
+        <span><strong>Figure 03</strong> · ChatGPT shopping research, web vs mobile</span>
+        <span>Stylized · same query both sides</span>
+      </div>
+      <div class="mockup-figure">
+        <div class="mk-grid">
+
+          <div>
+            <div class="mk-label"><span class="platform">Web · chatgpt.com</span><span class="dim">three-zone layout</span></div>
+            <div class="mk-browser">
+              <div class="mk-bar">
+                <div class="mk-dots"><span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span></div>
+                <div class="mk-url">chatgpt.com/shopping</div>
+              </div>
+              <div class="mk-body">
+                <div class="mk-side">
+                  <div class="mk-side-item">+ New chat</div>
+                  <div class="mk-side-item active">Headphones</div>
+                  <div class="mk-side-item">Pulse</div>
+                  <div class="mk-side-item">Coffee maker</div>
+                  <div class="mk-side-item">Hiking gear</div>
+                </div>
+                <div class="mk-chat">
+                  <div class="mk-q">Best noise cancelling headphones under $200</div>
+                  <div class="mk-a">Three solid options based on reviews and current pricing:</div>
+                  <div class="mk-prods">
+                    <div class="mk-prod selected">
+                      <div class="mk-pimg">◷</div>
+                      <div>
+                        <div class="mk-pname">Sony WH-CH720N</div>
+                        <div class="mk-pprice">$149 · 4.5★ · 2,341 reviews</div>
+                      </div>
+                    </div>
+                    <div class="mk-prod">
+                      <div class="mk-pimg">◷</div>
+                      <div>
+                        <div class="mk-pname">Anker Soundcore Q45</div>
+                        <div class="mk-pprice">$129 · 4.4★ · 5,820 reviews</div>
+                      </div>
+                    </div>
+                    <div class="mk-prod">
+                      <div class="mk-pimg">◷</div>
+                      <div>
+                        <div class="mk-pname">Bose QC SE</div>
+                        <div class="mk-pprice">$199 · 4.6★ · 1,108 reviews</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-detail">
+                  <div class="mk-detail-head">Sony WH-CH720N</div>
+                  <div class="mk-detail-img">◷</div>
+                  <div class="mk-retailer"><span>Amazon</span><span>$149</span><span class="mk-buy">Buy</span></div>
+                  <div class="mk-retailer"><span>Best Buy</span><span>$159</span><span class="mk-buy">Buy</span></div>
+                  <div class="mk-retailer"><span>Walmart</span><span>$152</span><span class="mk-buy">Buy</span></div>
+                  <div class="mk-retailer"><span>Sony</span><span>$149</span><span class="mk-buy">Buy</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="mk-label"><span class="platform">iOS · ChatGPT app</span><span class="dim">single column</span></div>
+            <div class="mk-phone">
+              <div class="mk-screen">
+                <div class="mk-status"><span>9:41</span><span>● ●●● ▰</span></div>
+                <div class="mk-mhead"><span>‹</span><span>ChatGPT</span><span>⋯</span></div>
+                <div class="mk-mchat">
+                  <div class="mk-mq">Best noise cancelling headphones under $200</div>
+                  <div class="mk-ma">Three solid options:</div>
+                  <div class="mk-mprods">
+                    <div class="mk-mprod"><div class="mk-mpimg">◷</div><div><div class="mk-mpname">Sony WH-CH720N</div><div class="mk-mpprice">4.5★</div></div><div class="mk-mpprice">$149</div></div>
+                    <div class="mk-mprod"><div class="mk-mpimg">◷</div><div><div class="mk-mpname">Anker Q45</div><div class="mk-mpprice">4.4★</div></div><div class="mk-mpprice">$129</div></div>
+                    <div class="mk-mprod"><div class="mk-mpimg">◷</div><div><div class="mk-mpname">Bose QC SE</div><div class="mk-mpprice">4.6★</div></div><div class="mk-mpprice">$199</div></div>
+                  </div>
+                </div>
+                <div class="mk-sheet">
+                  <div class="mk-handle"></div>
+                  <div class="mk-sheet-name">Sony WH-CH720N</div>
+                  <div class="mk-sheet-row"><span>Amazon</span><span>$149</span></div>
+                  <div class="mk-sheet-row"><span>Best Buy</span><span>$159</span></div>
+                  <div class="mk-sheet-row"><span>Walmart</span><span>$152</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mk-callouts">
+          <div class="mk-callout"><div class="mk-cnum">1</div><span><strong>Detail surface.</strong> Web shows the product detail panel persistently on the right; mobile uses a bottom-sheet modal that the user has to actively summon.</span></div>
+          <div class="mk-callout"><div class="mk-cnum">2</div><span><strong>History affordance.</strong> Web exposes the full chat history sidebar; mobile hides it behind a hamburger or back button.</span></div>
+          <div class="mk-callout"><div class="mk-cnum">3</div><span><strong>Buy buttons.</strong> Web shows them inline next to each retailer; mobile defers them to a tap on the bottom sheet.</span></div>
+          <div class="mk-callout"><div class="mk-cnum">4</div><span><strong>Input affordance.</strong> Web shows a keyboard-first composer; mobile prioritizes voice with a prominent mic — voice mode is mobile-exclusive.</span></div>
+          <div class="mk-callout"><div class="mk-cnum">5</div><span><strong>Information density.</strong> Web carries 4 retailer rows + product cards + history simultaneously; mobile shows ~3 retailers in the sheet, the rest require scrolling.</span></div>
+          <div class="mk-callout"><div class="mk-cnum">6</div><span><strong>Concurrency.</strong> Web user sees query, response, and selected detail at once — three contexts in parallel. Mobile user sees one context at a time.</span></div>
+        </div>
+      </div>
+      <p class="fig-caption">Stylized representation, not literal screenshots. The architectural difference holds across most cross-platform AI shopping tools — Perplexity, Gemini, and Rufus all show the same web-as-three-zones, mobile-as-single-column pattern, varying mostly in chrome and entry-point details.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PLAYERS -->
+<section id="players">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Player <em>teardowns</em></h2>
+    </div>
+    <p class="section-intro">Each player on its own terms — what's distinctive about how they enter, what UI elements they ship, and how their web vs mobile experiences differ. Eighteen players across two categories: thirteen general-purpose AI shopping tools (the comparison set in earlier figures), and five retailer-built AI assistants where the catalog is bound to one merchant.</p>
+
+    <h3 class="subhead">Launch <em>chronology</em></h3>
+    <p class="subhead-intro">Most teams in this report didn't launch on both surfaces simultaneously. The order — and the reasoning behind it — reveals what each company believed about where shopping would actually live. Four launch patterns emerge.</p>
+
+    <div class="chrono">
+
+      <div class="chrono-cat">
+        <div class="chrono-cat-head">
+          <div class="chrono-cat-num">Pattern 01</div>
+          <div>
+            <div class="chrono-cat-name">Web first, then mobile</div>
+            <p class="chrono-cat-desc">Teams that needed faster iteration cycles, broader reach without app-store gatekeeping, or leaned on a desktop-only differentiator. Most AI-native startups fall here.</p>
+          </div>
+        </div>
+        <div class="chrono-players">
+          <div></div>
+          <div class="chrono-player-list">
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">ChatGPT</div>
+                <div class="chrono-player-dates">Web Nov 2022 → iOS May 2023 → Android Jul 2023</div>
+              </div>
+              <p class="chrono-player-why">The viral moment happened in browsers. Mobile required app-store distribution and platform-specific features that took six months to ship after web. Voice mode and live camera came mobile-first later, but the core product was a web product first.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Perplexity Shopping</div>
+                <div class="chrono-player-dates">Web Nov 2025 → mobile expansion weeks later</div>
+              </div>
+              <p class="chrono-player-why">Search-engine DNA. The team's existing universal-tab UI was a web pattern; mobile compression came after the desktop layout was validated. Snap to Shop on mobile was a mobile-native add-on, not a parity feature.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Daydream</div>
+                <div class="chrono-player-dates">Web Jun 2025 → iOS Nov 2025</div>
+              </div>
+              <p class="chrono-player-why">Web allowed faster iteration of the curation engine while the team was still tuning the fashion knowledge graph. iOS waited specifically for iOS 26's Apple Visual Intelligence as a system-level integration — the team didn't want to ship without it.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Gemini (formerly Bard)</div>
+                <div class="chrono-player-dates">Web Mar 2023 → mobile months later</div>
+              </div>
+              <p class="chrono-player-why">Google's bread and butter is search, and search lives on the web. Gemini Live (mobile-only voice/video mode) came later as a platform-specific extension once the core product had traction.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Microsoft Copilot</div>
+                <div class="chrono-player-dates">Web/Bing Feb 2023 → mobile app later</div>
+              </div>
+              <p class="chrono-player-why">Bing was the launchpad and the strategic asset Microsoft was trying to revive. Mobile came after the Bing Chat brand had stabilized, and only after Microsoft pivoted naming to Copilot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chrono-cat">
+        <div class="chrono-cat-head">
+          <div class="chrono-cat-num">Pattern 02</div>
+          <div>
+            <div class="chrono-cat-name">Mobile first, then web</div>
+            <p class="chrono-cat-desc">Teams whose primary use case lives on a phone — camera capture, in-store moments, push-driven discovery — or whose existing app is the company's biggest digital surface.</p>
+          </div>
+        </div>
+        <div class="chrono-players">
+          <div></div>
+          <div class="chrono-player-list">
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Walmart Sparky</div>
+                <div class="chrono-player-dates">Walmart app Jun 2025 → web later · ChatGPT Mar 2026</div>
+              </div>
+              <p class="chrono-player-why">Walmart's primary digital surface is the Walmart app. 81% of surveyed customers used Sparky for availability checks and product specs from the app. Web access was added later; the more strategic expansion was embedding Sparky inside ChatGPT and Gemini rather than building a parallel walmart.com surface.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Amazon Rufus</div>
+                <div class="chrono-player-dates">Mobile beta Feb 2024 → web 2024-2025</div>
+              </div>
+              <p class="chrono-player-why">The Amazon mobile app is Amazon's biggest digital property — beta testing here gave the largest signal. Web came after, and the web placement (top-left under the logo) is the cautionary tale Nielsen Norman Group keeps citing. Mobile is also where Lens Live and handwritten-list scan made sense.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Klarna</div>
+                <div class="chrono-player-dates">Mobile-native years pre-AI · web extension later</div>
+              </div>
+              <p class="chrono-player-why">Klarna was always mobile-first as a BNPL company. The browser extension and web AI features were added on top of an established mobile app, not the other way around. The Shopping Lens and barcode scanner only make sense on mobile.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Ask Instacart</div>
+                <div class="chrono-player-dates">Mobile app May 2023 · ChatGPT plugin Mar 2023 (earlier)</div>
+              </div>
+              <p class="chrono-player-why">One of the earliest retailer AI launches anywhere. Mobile app had the search bar, the voice activation, and the personalized prompts. Notably, the ChatGPT plugin came out two months before the in-app feature — Instacart bet on AI-platform distribution before betting on its own surface.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Shop.app</div>
+                <div class="chrono-player-dates">Mobile order tracking pre-AI · web AI features later</div>
+              </div>
+              <p class="chrono-player-why">Started as a mobile order-tracking app. The split-screen web experience with conversational refinement is a more recent addition; the original product was push notifications for shipments. Web is where AI shopping research happens; mobile is where post-purchase tracking happens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chrono-cat">
+        <div class="chrono-cat-head">
+          <div class="chrono-cat-num">Pattern 03</div>
+          <div>
+            <div class="chrono-cat-name">Parallel launch — both surfaces from day one</div>
+            <p class="chrono-cat-desc">Teams with infrastructure to ship cross-platform simultaneously. Most of the retailer-built AI tools fall here — the existing app and web were both mature, and the AI was added to both at once.</p>
+          </div>
+        </div>
+        <div class="chrono-players">
+          <div></div>
+          <div class="chrono-player-list">
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Target Bullseye + Shopping Assistant</div>
+                <div class="chrono-player-dates">Web + mobile app Dec 2024</div>
+              </div>
+              <p class="chrono-player-why">Target.com and the Target app shipped Bullseye Gift Finder simultaneously for holiday 2024. Two specialized tools (gift finder + shopping assistant) rather than a single general assistant — a deliberate scoping bet. Store Mode in the app was added on top.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Home Depot Magic Apron</div>
+                <div class="chrono-player-dates">Web + mobile app Mar 2025 · in-store Jan 2026</div>
+              </div>
+              <p class="chrono-player-why">homedepot.com product pages and the Home Depot app both got Magic Apron at launch. The home-improvement use case is genuinely cross-surface — research happens on web, in-aisle help happens on mobile, and the AI was scoped to handle both from day one.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Lowe's Mylow</div>
+                <div class="chrono-player-dates">Web + mobile app Mar 2025 · Companion May 2025</div>
+              </div>
+              <p class="chrono-player-why">Cross-platform parity from launch with OpenAI as the underlying model. Voice activation came almost immediately because store-floor associates wanted hands-free input. The associate-facing companion tool followed two months later.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chrono-cat">
+        <div class="chrono-cat-head">
+          <div class="chrono-cat-num">Pattern 04</div>
+          <div>
+            <div class="chrono-cat-name">Single surface only</div>
+            <p class="chrono-cat-desc">Teams that bet a single surface is enough — usually because the architecture genuinely requires it (agentic browsing needs desktop), or because the contextual trigger only fires on one platform.</p>
+          </div>
+        </div>
+        <div class="chrono-players">
+          <div></div>
+          <div class="chrono-player-list">
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Comet</div>
+                <div class="chrono-player-dates">Mac/Windows mid-2025 → iOS app added later</div>
+              </div>
+              <p class="chrono-player-why">Agentic browsing requires desktop affordances — multi-tab cross-referencing, full DOM access, and stored session state. iOS came later as a stripped-down companion, not as parity.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">ChatGPT Atlas</div>
+                <div class="chrono-player-dates">macOS Oct 2025 · Windows/iOS coming</div>
+              </div>
+              <p class="chrono-player-why">Agent Mode needed full browser permissions that aren't grantable on iOS or Android. Single-platform launch let the team focus on getting the macOS experience right before fragmenting effort.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Honey</div>
+                <div class="chrono-player-dates">Browser extension only · mobile app exists but is destination</div>
+              </div>
+              <p class="chrono-player-why">Auto-pop at any merchant's checkout requires browser-extension permissions iOS won't grant. The mobile app isn't really a Honey product — it's a destination for browsing, not the magic that makes Honey work on desktop.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Phia</div>
+                <div class="chrono-player-dates">Chrome extension first → iOS app later</div>
+              </div>
+              <p class="chrono-player-why">"Should I Buy This?" only works as a contextual overlay on retail product pages — that's a browser-extension pattern. The iOS app is a discovery surface, fundamentally a different product than the extension.</p>
+            </div>
+            <div class="chrono-player">
+              <div class="chrono-player-meta">
+                <div class="chrono-player-name">Claude in Chrome</div>
+                <div class="chrono-player-dates">Chrome extension only · no mobile</div>
+              </div>
+              <p class="chrono-player-why">Anthropic's explicit bet that the browser extension is the right surface, full stop. No mobile version planned. Single-surface focus is the strategy, not a stage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chrono-pattern">
+        <h4>What the chronology reveals</h4>
+        <p>Retailers with mobile-app-dominant cultures (Walmart, Amazon, Klarna) launched mobile-first because the existing app was their biggest digital surface; the web was secondary infrastructure to extend.</p>
+        <p>Retailers without that mobile-app dominance (Lowe's, Home Depot, Target) launched parallel — their digital teams treat web and app as twin surfaces and ship to both.</p>
+        <p>AI-native startups (Daydream, Perplexity Shopping) went web-first because iteration speed mattered more than reach; mobile features came after the core experience was validated.</p>
+        <p>AI browsers (Comet, Atlas, Claude in Chrome) are desktop-only by necessity — agentic features depend on permissions iOS and Android sandbox into oblivion.</p>
+        <p>Vertical/contextual tools (Phia, Honey) live on browser extensions because that's where their contextual trigger fires; their mobile presence is a separate, lesser product.</p>
+      </div>
+
+    </div>
+
+    <h3 class="subhead">Player <em>directory</em></h3>
+
+    <nav class="player-nav">
+      <a href="#p-gpt"><span>ChatGPT</span><span class="player-nav-num">01</span></a>
+      <a href="#p-pplx"><span>Perplexity</span><span class="player-nav-num">02</span></a>
+      <a href="#p-cmt"><span>Comet</span><span class="player-nav-num">03</span></a>
+      <a href="#p-atl"><span>Atlas</span><span class="player-nav-num">04</span></a>
+      <a href="#p-gmn"><span>Gemini</span><span class="player-nav-num">05</span></a>
+      <a href="#p-rfs"><span>Amazon Rufus</span><span class="player-nav-num">06</span></a>
+      <a href="#p-dd"><span>Daydream</span><span class="player-nav-num">07</span></a>
+      <a href="#p-pha"><span>Phia</span><span class="player-nav-num">08</span></a>
+      <a href="#p-klr"><span>Klarna</span><span class="player-nav-num">09</span></a>
+      <a href="#p-hny"><span>Honey</span><span class="player-nav-num">10</span></a>
+      <a href="#p-ms"><span>MS Copilot</span><span class="player-nav-num">11</span></a>
+      <a href="#p-shp"><span>Shop.app</span><span class="player-nav-num">12</span></a>
+      <a href="#p-cld"><span>Claude in Chrome</span><span class="player-nav-num">13</span></a>
+      <a href="#p-spk"><span>Walmart Sparky</span><span class="player-nav-num">14</span></a>
+      <a href="#p-mag"><span>HD Magic Apron</span><span class="player-nav-num">15</span></a>
+      <a href="#p-myl"><span>Lowe's Mylow</span><span class="player-nav-num">16</span></a>
+      <a href="#p-tgt"><span>Target AI</span><span class="player-nav-num">17</span></a>
+      <a href="#p-ins"><span>Ask Instacart</span><span class="player-nav-num">18</span></a>
+    </nav>
+
+    <!-- ChatGPT -->
+    <article class="player" id="p-gpt">
+      <div class="player-header">
+        <div class="player-num">01</div>
+        <div>
+          <h3 class="player-name">ChatGPT</h3>
+          <div class="player-tagline">OpenAI · subscription + merchant fees · 800M+ weekly users</div>
+        </div>
+      </div>
+      <div class="player-snapshot">General-purpose AI chatbot that became a shopping destination. 84M+ weekly shopping queries in the US. Free across all tiers (Free, Go, Plus, Pro). No affiliate cuts on shopping; small merchant fees on Instant Checkout. Killed direct in-chat checkout March 2026 in favor of merchant-handled checkout via Agentic Commerce Protocol.</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web · iOS · Android · Atlas</span>
+        <span class="tag">800M MAU</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (chatgpt.com)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Native chat composer</li>
+            <li>The (+) tools menu, "Shopping research" toggle</li>
+            <li>Auto-suggestion when shopping intent detected</li>
+            <li>ChatGPT Pulse cards on home (Pro)</li>
+            <li>Direct URL chatgpt.com/shopping</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Visual interface mode</strong> — single column transforms to research workspace</li>
+            <li><strong>Product cards</strong> — image, price, rating, key features</li>
+            <li><strong>Right-side detail panel</strong> — multiple retailers, real-time pricing, Reddit reviews</li>
+            <li><strong>Comparison tables</strong> — full-width, multi-attribute</li>
+            <li><strong>Refinement chips</strong> — "More like this" / "Not interested"</li>
+            <li><strong>Hover citation previews</strong></li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS / Android)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Chat composer with intent suggestion</li>
+            <li><strong>Voice mode with live video</strong></li>
+            <li>Camera capture via (+) menu</li>
+            <li>WhatsApp messaging integration</li>
+            <li>Siri integration on iOS 26</li>
+            <li>Default Android Assistant</li>
+            <li>CarPlay (added 2026)</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Stacked product cards in vertical scroll</li>
+            <li>Detail panel slides up from bottom</li>
+            <li>Tap-based citation links</li>
+            <li>Live camera + voice combined</li>
+            <li>Microphone-first input</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="delta-table">
+        <thead>
+          <tr><th>Aspect</th><th class="web-col">Web</th><th class="mobile-col">Mobile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Comparison tables</td><td>Wide, scannable, multi-column</td><td>Stacked vertically; harder to scan</td></tr>
+          <tr><td>Product detail</td><td>Persistent right panel</td><td>Modal sliding from bottom</td></tr>
+          <tr><td>Citation interaction</td><td>Hover previews</td><td>Tap-only</td></tr>
+          <tr><td>Image input</td><td>Drag &amp; drop, paste</td><td>Camera, screen capture, gallery</td></tr>
+          <tr><td>Voice</td><td>Mic input, limited</td><td>Full live voice + video</td></tr>
+          <tr><td>External entry</td><td>Bookmark, type URL</td><td>Siri, WhatsApp, CarPlay, push</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>The (+) menu makes Shopping Research a tool, not a separate product — most users don't go looking for "shopping mode."</li>
+          <li>Auto-detection from intent removes the need for users to know the feature exists.</li>
+          <li>Killed Instant Checkout in March 2026 when merchants struggled with multi-item carts and loyalty — agentic checkout is genuinely hard at the merchant integration layer.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Perplexity -->
+    <article class="player" id="p-pplx">
+      <div class="player-header">
+        <div class="player-num">02</div>
+        <div>
+          <h3 class="player-name">Perplexity</h3>
+          <div class="player-tagline">$20B valuation · subscription + sponsored questions · Backed by Bezos, Nvidia</div>
+        </div>
+      </div>
+      <div class="player-snapshot">AI-first search engine with a heavy shopping play. Free conversational shopping (US-wide) launched November 2025 with PayPal-powered checkout. Two parallel checkout flows: "Buy with Pro" (paid tier, free shipping, stored payment) and "Instant Buy" (free, all US users, via PayPal).</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web · iOS · Android · Comet</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (perplexity.ai)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Main search input</li>
+            <li><strong>Universal "Shopping" tab</strong> at top of every results page</li>
+            <li>Sidebar shortcuts (customizable: Library, Discover, Finance, Shopping)</li>
+            <li>Snap to Shop image upload</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>AI-generated product cards</strong> — image, name, price, AI-summarized pros/cons</li>
+            <li><strong>Right-side detail panel</strong></li>
+            <li><strong>Pros/cons lists</strong> — synthesized from review aggregation</li>
+            <li><strong>Citation chips</strong> for every claim</li>
+            <li><strong>Buy with Pro / Instant Buy via PayPal</strong></li>
+            <li><strong>Virtual Try On</strong> with avatar</li>
+            <li><strong>Spaces</strong> — research-board layout for threads</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS / Android)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li><strong>Perplexity Assistant</strong> — multimodal agent with camera + on-screen content</li>
+            <li>Camera-based Snap to Shop (headline mobile feature)</li>
+            <li>Voice input</li>
+            <li>iOS Comet app (separate)</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Vertical stacked product cards</li>
+            <li>Bottom sheet for product details</li>
+            <li>Camera-first Snap to Shop</li>
+            <li>Avatar capture for Virtual Try On</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="delta-table">
+        <thead>
+          <tr><th>Aspect</th><th class="web-col">Web</th><th class="mobile-col">Mobile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Universal Shopping tab</td><td>Top-row tab on every result</td><td>Reachable via menu/swipe</td></tr>
+          <tr><td>Snap to Shop</td><td>Image upload only</td><td>Live camera capture</td></tr>
+          <tr><td>Spaces</td><td>Full research-board</td><td>Compact mode</td></tr>
+          <tr><td>Initial launch</td><td>November 2025</td><td>Weeks later</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>The "Shopping" universal tab is the cleanest IA pattern in the space — shopping is just one mode of the same engine.</li>
+          <li>Pros/cons summarization saves users from reading reviews — and is also the highest-risk surface for hallucination.</li>
+          <li>Splitting "Buy with Pro" and "Instant Buy via PayPal" creates parallel flows — confusing but lets them serve both segments.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Comet -->
+    <article class="player" id="p-cmt">
+      <div class="player-header">
+        <div class="player-num">03</div>
+        <div>
+          <h3 class="player-name">Comet</h3>
+          <div class="player-tagline">Perplexity's AI browser · Chromium · Free + Comet Plus $5/mo</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Standalone Chromium-based browser by Perplexity. Available macOS, Windows, iOS. Differentiates by being a browser — it acts as the user (logged-in cookies, session), so it can complete tasks no chatbot in a separate context can. This is also its biggest legal risk: Amazon sued in Nov 2025 alleging Comet disguised automated transactions as human sessions.</div>
+      <div class="player-tags">
+        <span class="tag web">Web-skewed</span>
+        <span class="tag">Mac · Windows · iOS</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Desktop (Mac, Win)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>The browser itself replaces Chrome</li>
+            <li>Omnibox defaults to Perplexity</li>
+            <li>Assistant button in top-right</li>
+            <li>Background Assistants (recently added)</li>
+            <li>Email Assistant (Max subscribers)</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Sidecar Assistant panel</strong> — persistent right sidebar</li>
+            <li><strong>Comet Agent</strong> — clicks, fills forms, executes purchases</li>
+            <li><strong>Tab-aware context</strong> — references content across tabs</li>
+            <li><strong>Cross-tab synthesis</strong> — "compare what's in these 3 tabs"</li>
+            <li><strong>One-click summarization button</strong></li>
+            <li>Built-in Shopping panel</li>
+            <li>Widgets — Travel, Finance, Sports, Shopping</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS app)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Comet iOS app — separate from Perplexity main</li>
+            <li>Cross-device sync from Mac</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Native iOS browser with assistant docked</li>
+            <li>Gesture tab management</li>
+            <li>Voice queries about current page</li>
+          </ul>
+          <h4>Mobile constraints</h4>
+          <ul>
+            <li>Agent capabilities far more limited than desktop</li>
+            <li>No multi-tab cross-referencing</li>
+            <li>No background assistants</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Comet acts as the user (logged-in session) — that's what makes it a real agent, and what got Amazon to sue.</li>
+          <li>Sidebar pattern (vs popout) feels more cohesive with browsing flow.</li>
+          <li>Chromium foundation means Chrome bookmarks, passwords, and extensions import in one click — switching cost near zero.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Atlas -->
+    <article class="player" id="p-atl">
+      <div class="player-header">
+        <div class="player-num">04</div>
+        <div>
+          <h3 class="player-name">ChatGPT Atlas</h3>
+          <div class="player-tagline">OpenAI's AI browser · macOS first · subscription</div>
+        </div>
+      </div>
+      <div class="player-snapshot">OpenAI's answer to Comet. Launched October 2025, macOS first, Windows/iOS/Android coming. Free across Free, Plus, Pro, Go tiers; Agent Mode is preview-only for Plus, Pro, Business. Chromium browser with ChatGPT built into the chrome.</div>
+      <div class="player-tags">
+        <span class="tag web">Web-only</span>
+        <span class="tag">macOS (Win/iOS coming)</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Desktop (macOS)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>The browser itself</li>
+            <li><strong>New tab page</strong> — primary starting point ("Ask ChatGPT or enter a URL")</li>
+            <li>"Ask ChatGPT" sidebar on demand</li>
+            <li>Agent Mode toggle in chat composer</li>
+            <li>Cursor highlighting — highlight any text to invoke chat</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Page visibility toggle</strong> — per-site control in address bar</li>
+            <li><strong>Browser memories</strong> — persistent across sessions; "the shoe sites I researched last week"</li>
+            <li><strong>Agent Mode</strong> — end-to-end shopping ("research meal plan, build grocery list, add to cart")</li>
+            <li><strong>Logged-in vs logged-out agent toggle</strong> — explicit dialog before agent starts</li>
+            <li>Watch mode — pauses on sensitive sites (banks)</li>
+            <li>Incognito mode</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile</div>
+          <h4>Status</h4>
+          <ul>
+            <li>Not yet launched</li>
+            <li>iOS and Android coming</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>OpenAI is saying "agent + shopping deserves its own surface, not just a tab in your existing browser."</li>
+          <li>Per-site visibility toggle in the address bar is the right UX for the privacy concern.</li>
+          <li>New tab page as primary entry — the URL bar IS the chatbot.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Gemini -->
+    <article class="player" id="p-gmn">
+      <div class="player-header">
+        <div class="player-num">05</div>
+        <div>
+          <h3 class="player-name">Gemini &amp; AI Mode</h3>
+          <div class="player-tagline">Google · ads + agentic checkout · 50B+ Shopping Graph listings</div>
+        </div>
+      </div>
+      <div class="player-snapshot">The most fragmented competitor. Gemini = standalone chatbot; AI Mode = embedded in Search and Chrome; Gemini in Chrome = browser-integrated agent. Plus AI Overview at the top of regular search. Shared Gemini model and 50B-listing Shopping Graph (2B updated hourly).</div>
+      <div class="player-tags">
+        <span class="tag both">Full-stack</span>
+        <span class="tag">Web · Chrome · iOS · Android</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (Search + Chrome)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Google Search bar — AI Mode tab + Direct Offers</li>
+            <li>gemini.google.com</li>
+            <li>Chrome address bar (omnibox)</li>
+            <li>Chrome New Tab Page</li>
+            <li>Gemini in Chrome side panel</li>
+            <li>Auto Browse mode (Pro/Ultra)</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>AI Mode</strong> as a tab on Search results</li>
+            <li><strong>Side-by-Side AI Mode</strong> in Chrome — keep product page open while AI panel sits next to it</li>
+            <li><strong>Multi-tab queries</strong> — include open tabs in a single query</li>
+            <li><strong>Direct Offers</strong> — sponsored discounts when high intent detected</li>
+            <li><strong>Agentic checkout</strong> — Google buys via Google Pay when threshold hit</li>
+            <li><strong>"Let Google Call"</strong> — Duplex calls local stores, summarizes results</li>
+            <li>Virtual Try-On with uploaded photos</li>
+            <li>Shoppable image grids</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Gemini app (iOS, Android)</li>
+            <li>Google app — Search has AI Mode tab</li>
+            <li>Chrome iOS/Android — Gemini built in</li>
+            <li><strong>Gemini Live</strong> — voice/video on Android</li>
+            <li>Default assistant on Android</li>
+            <li>Lens — visual search tied into shopping</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Stacked product cards</li>
+            <li>Horizontally-scrolling comparison tables</li>
+            <li>Lens camera-first entry</li>
+            <li>1-2 column shoppable image grids</li>
+            <li>Push for price drops, agentic checkout completion</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="delta-table">
+        <thead>
+          <tr><th>Aspect</th><th class="web-col">Web/Chrome</th><th class="mobile-col">Mobile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Side-by-Side AI Mode</td><td>Yes (Chrome desktop)</td><td>No</td></tr>
+          <tr><td>Multi-tab queries</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Visual search</td><td>Image upload</td><td>Lens (camera-first)</td></tr>
+          <tr><td>Voice mode</td><td>Limited</td><td>Gemini Live (full)</td></tr>
+          <tr><td>"Let Google Call" results</td><td>Email + summary</td><td>SMS + email</td></tr>
+          <tr><td>Sponsored ads in AI mode</td><td>Yes</td><td>Not yet</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Embedding shopping into Search itself is defensive — they own the Search habit, they don't want users moving to ChatGPT to start shopping.</li>
+          <li>Side-by-Side AI Mode in Chrome is the most thoughtful desktop-specific design in the space.</li>
+          <li>"Let Google Call" solves a problem AI is uniquely well-suited for — calling stores to find one in stock.</li>
+          <li>Direct Offers is the most explicit monetization play — Google openly inserting paid placements while OpenAI/Perplexity are still organic.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Rufus -->
+    <article class="player" id="p-rfs">
+      <div class="player-header">
+        <div class="player-num">06</div>
+        <div>
+          <h3 class="player-name">Amazon Rufus</h3>
+          <div class="player-tagline">Retailer-built · 250M+ users · 149% YoY MAU growth</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Amazon's AI shopping assistant. Free for all US customers. Account memory + integration with Prime Video, Kindle, Audible coming. Heavy structural advantage from cross-product behavioral data — no other player has this depth on individual users.</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web · iOS · Android</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (amazon.com)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li><strong>Rufus button</strong> top-left in nav (next to logo)</li>
+            <li>Search bar — typing a question surfaces blue-bubble Rufus suggestions</li>
+            <li><strong>Compare with Similar</strong> on PDPs</li>
+            <li>"Why you might like this" prompt on select PDPs</li>
+            <li>Persistent left-side Rufus chat panel (controversial)</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Persistent left-side chat panel on search and product pages</li>
+            <li>Chat dialog window in lower-left when triggered from nav</li>
+            <li>Suggested questions as blue chip bubbles</li>
+            <li>Product cards in chat — links go to <em>search results</em>, not PDPs (preserves sponsored listings)</li>
+            <li>Audio summaries — "Hear the highlights"</li>
+            <li>Account memory display — view, add, correct via natural conversation</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (Amazon Shopping app)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li><strong>Rufus icon</strong> bottom-right in tab bar (where users expect chat)</li>
+            <li>Swipe up from bottom while browsing</li>
+            <li>Search bar surfaces "Ask a question" section</li>
+            <li>Microphone for voice transcription (Rufus doesn't speak back)</li>
+            <li>"+" icon for camera/photo upload</li>
+            <li>Lens Live — camera + AI for real-time matching</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Bottom-anchored chat box, expandable upward</li>
+            <li>Swipe down to dismiss</li>
+            <li>Stacked product cards</li>
+            <li><strong>Handwritten grocery list scan-to-cart</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="delta-table">
+        <thead>
+          <tr><th>Aspect</th><th class="web-col">Web</th><th class="mobile-col">Mobile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Primary entry</td><td>Top-left nav button</td><td>Bottom-right tab bar</td></tr>
+          <tr><td>Discoverability</td><td>Notoriously low (NN/g study)</td><td>Higher</td></tr>
+          <tr><td>Chat panel position</td><td>Left side, persistent</td><td>Bottom expandable modal</td></tr>
+          <tr><td>Image upload</td><td>Limited</td><td>Camera + gallery + Lens</td></tr>
+          <tr><td>Voice input</td><td>No</td><td>Yes (transcription)</td></tr>
+          <tr><td>Handwritten list scan</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li><strong>Biggest UX failure in the space</strong> — Rufus button at top-left under the logo violates universal pattern of bottom-right chat. Nielsen Norman Group study found users never noticed it.</li>
+          <li>Search bar integration with blue-bubble suggestions is the cleverest entry-point invention in the category.</li>
+          <li>Rufus links to search results (not PDPs) for recommended products — preserves sponsored placements but degrades AI honesty.</li>
+          <li>Persistent left-side chat panel was so unwelcome that uBlock Origin filter lists and "Rufus Remover" extensions exist solely to hide it.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Daydream -->
+    <article class="player" id="p-dd">
+      <div class="player-header">
+        <div class="player-num">07</div>
+        <div>
+          <h3 class="player-name">Daydream</h3>
+          <div class="player-tagline">Vertical fashion AI · $50M seed · ~20% commission per sale</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Vertical fashion-only AI shopping startup founded by Julie Bornstein (Stitch Fix COO, ex-Sephora CMO). Backed by Forerunner, Index, Google Ventures. Web launched June 2025; iPhone app November 2025 (no Android). 10,000+ brands, 2M+ items.</div>
+      <div class="player-tags">
+        <span class="tag mobile">Mobile-skewed (iOS only)</span>
+        <span class="tag">Web · iOS</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (daydream.ing)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>daydream.ing single chat input</li>
+            <li>Style Passport onboarding quiz</li>
+            <li>Brand directory</li>
+            <li>Saved Collections</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Conversational chat ("revenge dress for Sicily in July")</li>
+            <li><strong>"Say More" feature</strong> — refine results mid-thread</li>
+            <li>Curated product grid</li>
+            <li>Style Passport profile (evolves with use)</li>
+            <li>Editorial brand pages</li>
+            <li>Shareable thread URLs</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS only)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li><strong>Apple Visual Intelligence</strong> (iOS 26) — system-level "Ask Daydream"</li>
+            <li>Camera image upload</li>
+            <li>Push for price drops, restocks</li>
+            <li>iOS share extension from Instagram</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Liquid Glass design</strong> (iOS 26-native)</li>
+            <li>Tab bar — chat, discover, brands, saved</li>
+            <li>Seamless chat in continuous scroll</li>
+            <li>Video product details</li>
+            <li>Curated occasion collections</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="delta-table">
+        <thead>
+          <tr><th>Aspect</th><th class="web-col">Web</th><th class="mobile-col">Mobile (iOS)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Available platforms</td><td>All desktops</td><td>iOS only</td></tr>
+          <tr><td>Visual Intelligence</td><td>No</td><td>Yes (iOS 26+)</td></tr>
+          <tr><td>Screenshot-to-shop</td><td>Manual upload</td><td>Native share sheet</td></tr>
+          <tr><td>Liquid Glass design</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Initial launch</td><td>June 2025</td><td>November 2025</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Bornstein bet that fashion needs vertical specialization, not general-purpose AI — Daydream's "fashion knowledge graph" understands social context that ChatGPT can't.</li>
+          <li>iOS-only is intentional — 90% of existing mobile traffic was Apple devices.</li>
+          <li>20% commission per sale aligns incentives — they want users to actually buy what was recommended.</li>
+          <li>"Say More" is brilliant refinement UI — better fit for fashion's "I like this but cheaper / less floral" pattern than ChatGPT's "search again" model.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Phia -->
+    <article class="player" id="p-pha">
+      <div class="player-header">
+        <div class="player-num">08</div>
+        <div>
+          <h3 class="player-name">Phia</h3>
+          <div class="player-tagline">Price-comparison · founded by Phoebe Gates &amp; Sophia Kianni · affiliate model</div>
+        </div>
+      </div>
+      <div class="player-snapshot">AI price-comparison shopping assistant focused on fashion + secondhand. $8M seed (Kleiner Perkins, Hailey Bieber, Kris Jenner, Sheryl Sandberg). 500K+ users, 5,000+ brand partners. <strong>Privacy controversy November 2025</strong>: security researchers found the extension logging full HTML of every visited page (including Gmail, banking) back to Phia's servers.</div>
+      <div class="player-tags">
+        <span class="tag web">Web-skewed</span>
+        <span class="tag">Chrome ext · iOS</span>
+        <span class="tag" style="color: #b54420; border-color: #b54420;">Privacy concern</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (Chrome extension)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Chrome Web Store install</li>
+            <li><strong>"Should I Buy This?" floating button</strong> on 40,000+ retail sites</li>
+            <li>Pinned extension icon</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Price verdict</strong> — high, typical, or fair</li>
+            <li><strong>Cheaper alternatives panel</strong> — exact + similar matches</li>
+            <li><strong>Resale comparison</strong> — 150+ secondhand sites (RealReal, Vestiaire, ThredUp, StockX, eBay, Poshmark)</li>
+            <li>Brand value insights — how brands hold value in resale</li>
+            <li>Saved items, wishlists, price drop alerts</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS app + Safari ext)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>iOS app from App Store</li>
+            <li>Safari mobile extension (must enable in Safari settings)</li>
+            <li>Photo upload — AI outfit finder</li>
+            <li>Onboarding style/size quiz</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Standalone discovery app — browse curated collections</li>
+            <li>Camera-first photo identification</li>
+            <li>Saved collections, wishlist</li>
+            <li>Push for price drops</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>"Should I Buy This?" is the cleanest contextual entry-point in the entire AI shopping space — appears exactly when relevant.</li>
+          <li>Aggregating 150+ resale partners is unique — no other player has this depth in secondhand.</li>
+          <li><strong>The privacy disaster is a cautionary tale</strong>: cross-site extension permissions (running in MAIN world with all_urls) gave Phia full visibility into every page. Lesson: strict whitelist, log nothing outside it.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Klarna -->
+    <article class="player" id="p-klr">
+      <div class="player-header">
+        <div class="player-num">09</div>
+        <div>
+          <h3 class="player-name">Klarna</h3>
+          <div class="player-tagline">BNPL → AI shopping · powered by OpenAI · acquired PriceRunner ~$1B</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Originally BNPL, now full AI shopping assistant. Tightly coupled with payments — every shopping interaction can convert into a Klarna-financed transaction. Available globally with regional variation.</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web ext · iOS · Android</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (Browser extension)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Chrome / Edge extension</li>
+            <li>klarna.com</li>
+            <li>Login redirects from merchant checkout buttons</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Auto-pop at checkout</strong> — applies coupons, offers BNPL, generates virtual cards</li>
+            <li><strong>Coupon auto-application</strong> — tests all coupons</li>
+            <li><strong>One-time virtual card generator</strong> (copy/paste)</li>
+            <li>Cashback dashboard, Klarna Cash balance</li>
+            <li>Cross-device synced wishlists</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS / Android)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Klarna app</li>
+            <li><strong>Shopping Lens</strong> — camera, snap and find</li>
+            <li><strong>Barcode scanner</strong> — in-store</li>
+            <li>Personalized discovery feed</li>
+            <li>Shoppable videos</li>
+            <li>AI assistant chat (OpenAI-powered)</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>TikTok-style scrollable feed</li>
+            <li>Shoppable videos with click-to-buy</li>
+            <li>Sustainability filters (GOTS, PETA, Cradle to Cradle)</li>
+            <li><strong>Resell button</strong> on past purchases (auto-fills resale listing)</li>
+            <li>Single sign-in to participating retailers</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="delta-table">
+        <thead>
+          <tr><th>Aspect</th><th class="web-col">Web</th><th class="mobile-col">Mobile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Primary product</td><td>Browser extension</td><td>App (full destination)</td></tr>
+          <tr><td>Coupon auto-apply</td><td>Yes (any checkout)</td><td>N/A (no in-app browser)</td></tr>
+          <tr><td>Image / barcode search</td><td>No</td><td>Shopping Lens + barcode</td></tr>
+          <tr><td>Shoppable videos</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Resell from past orders</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Extension and app are intentionally different products — extension travels to other stores, app brings stores to you.</li>
+          <li>Barcode scanning bridges physical retail and online price discovery.</li>
+          <li>Resell from order history is a sustainability flywheel: buy via Klarna, resell via Klarna, buy again via Klarna.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Honey -->
+    <article class="player" id="p-hny">
+      <div class="player-header">
+        <div class="player-num">10</div>
+        <div>
+          <h3 class="player-name">PayPal Honey</h3>
+          <div class="player-tagline">Acquired by PayPal for $4B · AI-agnostic infrastructure play</div>
+        </div>
+      </div>
+      <div class="player-snapshot">The OG coupon extension, reinvented as AI-agnostic infrastructure. Plugs into AI chats (ChatGPT first) — be the rails for any AI's commerce, rather than competing as a standalone AI. The smartest strategic positioning in the space.</div>
+      <div class="player-tags">
+        <span class="tag web">Web-skewed</span>
+        <span class="tag">Chrome · Safari · Firefox · iOS · Android</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (Browser extension)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Chrome / Safari / Firefox / Opera extension</li>
+            <li>Auto-pops at checkout on 30,000+ sites</li>
+            <li><strong>AI chat integration</strong> — auto-displays in secondary window when shopping question asked in ChatGPT</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Coupon auto-test and apply</li>
+            <li>Honey Gold rewards</li>
+            <li>Droplist — wishlist with price-drop alerts</li>
+            <li><strong>In-AI-chat product injection</strong> — adds shoppable product links next to ChatGPT response</li>
+            <li>"Buy with PayPal" button (coming)</li>
+            <li><strong>Surface missed retailers</strong> — if AI overlooks Walmart, Honey adds it back</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS / Android)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Honey app</li>
+            <li>Primarily a destination on mobile</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>In-app browser with stores aggregated</li>
+            <li>Honey bar at bottom of in-app webview</li>
+            <li>Droplist accessible from app</li>
+          </ul>
+          <h4>Mobile constraints</h4>
+          <ul>
+            <li>No equivalent to desktop's auto-pop at any checkout</li>
+            <li>AI chat injection is desktop-only</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>The strategic decision to be <strong>AI-agnostic infrastructure</strong> rather than build a competing chatbot is the smartest play in the space.</li>
+          <li>"Surface missed retailers" is an explicit truth-check on AI hallucination.</li>
+          <li>Most extreme web/mobile split in the report — desktop everywhere, mobile nowhere outside their own app.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MS Copilot -->
+    <article class="player" id="p-ms">
+      <div class="player-header">
+        <div class="player-num">11</div>
+        <div>
+          <h3 class="player-name">Microsoft Copilot</h3>
+          <div class="player-tagline">Edge sidebar · Bing search · M365 integration</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Microsoft's AI assistant, evolved from Bing Chat. Free across Windows, Edge, Bing. M365 Copilot is paid enterprise. Underrated for shopping but quietly powerful — Edge Agent Mode is a serious contender for in-browser agentic shopping.</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web · Edge · Bing · M365 · iOS · Android</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (Edge + Bing)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>copilot.microsoft.com</li>
+            <li>Bing search bar — Copilot tab + AI Overview</li>
+            <li>Edge browser sidebar</li>
+            <li>Windows 11 taskbar Copilot</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Edge Sidebar Copilot</strong> — sees current page, summarize, compare</li>
+            <li>Comparison tables for products</li>
+            <li>Price comparison + price history (Edge Agent Mode)</li>
+            <li><strong>Copilot Pages</strong> — document-like canvas for shopping research</li>
+            <li>File upload (Word, Excel, PDF)</li>
+            <li>Designer (DALL·E)</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS / Android)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Copilot mobile app</li>
+            <li>Bing mobile, Edge mobile</li>
+            <li>WhatsApp messaging (stripped down)</li>
+            <li>Voice mode</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Copilot Vision</strong> — real-time camera assistant</li>
+            <li>Voice + camera flow</li>
+            <li>Streamlined chat UI</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Edge Agent Mode for price comparison is positioned as productivity, not commerce.</li>
+          <li>Edge Sidebar pattern (sees page, persistent) heavily influenced both Comet and Atlas.</li>
+          <li>Copilot Pages is the closest thing to a "research workspace" for shopping.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Shop.app -->
+    <article class="player" id="p-shp">
+      <div class="player-header">
+        <div class="player-num">12</div>
+        <div>
+          <h3 class="player-name">Shop.app</h3>
+          <div class="player-tagline">Shopify · ~10M merchants · Shop Pay rails</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Shopify's consumer-facing AI shopping app and web property. Especially strong for indie/DTC brand discovery. Free.</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web · iOS · Android</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (shop.app)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>shop.app direct</li>
+            <li>Shop Pay buttons on Shopify merchant sites</li>
+            <li>Email order confirmation links</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Split-screen interface</strong> — chat on one side, curated product feed updating in real time on the other</li>
+            <li>Conversational refinement ("leather or canvas?")</li>
+            <li>Dynamic memory narrowing search</li>
+            <li>Add-to-cart in chat</li>
+            <li>Shop Pay checkout</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (iOS / Android)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Shop app</li>
+            <li>Order tracking notifications</li>
+            <li>Shop Pay button on merchant mobile checkouts</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Order tracking dashboard</strong> (the original killer feature)</li>
+            <li>AI chat (more compact than web)</li>
+            <li>Vertical product feed</li>
+            <li>Push for shipments</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Split-screen is the most distinctive design choice in the space — it's basically what Shop.app web <em>is</em>, structurally.</li>
+          <li>Mobile Shop is order-tracking-and-discovery; web Shop is research-and-chat. Same brand, two different products.</li>
+          <li>Shopify-merchant-only is both constraint and moat — unique inventory not on Amazon.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Claude in Chrome -->
+    <article class="player" id="p-cld">
+      <div class="player-header">
+        <div class="player-num">13</div>
+        <div>
+          <h3 class="player-name">Claude in Chrome</h3>
+          <div class="player-tagline">Anthropic · Chrome extension only · subscription</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Anthropic's bet that the browser extension is the right surface, not a standalone AI browser. All paid Claude users (Pro, Max, Team, Enterprise). Beta as of late 2025, GA 2026. The strictest agentic-commerce stance in the space — purchases always require explicit confirmation.</div>
+      <div class="player-tags">
+        <span class="tag web">Web only</span>
+        <span class="tag">Chrome extension</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (Chrome extension)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Chrome Web Store install</li>
+            <li>Sidebar on any page (toolbar icon)</li>
+            <li>Hotkey</li>
+            <li>Claude Code, Cowork, Desktop integrations</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li><strong>Sidebar Claude</strong> — opens beside any page with full context</li>
+            <li><strong>Tab groups</strong> — drag tabs in to give Claude context</li>
+            <li>Pre-approve actions per site</li>
+            <li>Watch mode for sensitive actions</li>
+            <li><strong>Asks before purchase</strong> — never auto-fires</li>
+            <li>Multi-tab workflows</li>
+            <li>Record a workflow (replay later)</li>
+            <li>Scheduled tasks</li>
+            <li>Planning mode (approve plan once, executes)</li>
+            <li>Team/Enterprise admin controls (allowlist, blocklist)</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile</div>
+          <h4>Status</h4>
+          <ul>
+            <li>No mobile version</li>
+            <li>Desktop Chrome only</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>"Asks before purchase" is the strictest agentic-commerce stance in the space.</li>
+          <li>Team/Enterprise admin controls position Anthropic as enterprise-safe agentic browsing.</li>
+          <li>Just an extension — switching cost is zero, no need to abandon Chrome bookmarks/extensions/history.</li>
+          <li>Doesn't market shopping — markets "your browser, with Claude in it." Different go-to-market than every other player.</li>
+        </ul>
+      </div>
+    </article>
+
+    <h3 class="subhead">Retailer-built <em>AI tools</em></h3>
+    <p class="subhead-intro">The five players below differ structurally from the thirteen above: they're not horizontal AI shopping comparators. Each is built by a single retailer, sells from one catalog, and inherits the trust (or distrust) of that retailer's brand. They aren't included in the main feature matrix — different yardstick — but they're competing for the same customer attention and increasingly intersecting with the general-purpose tools through Walmart-in-ChatGPT, Home Depot in ChatGPT, and similar embeddings.</p>
+
+    <!-- Walmart Sparky -->
+    <article class="player" id="p-spk">
+      <div class="player-header">
+        <div class="player-num">14</div>
+        <div>
+          <h3 class="player-name">Walmart Sparky</h3>
+          <div class="player-tagline">Walmart · proprietary retail-LLMs · launched Jun 2025 · in app, ChatGPT, Gemini</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Walmart's customer-facing GenAI assistant. Mobile-app first (smiley face icon, center of bottom navigation), with web following and a deliberate cross-platform expansion into ChatGPT (March 2026) and Gemini. Walmart explicitly positions Sparky as agentic — auto-reorder, service booking, multimodal input. Companion tools: Marty (advertiser/seller-facing) and Wally (merchant-facing).</div>
+      <div class="player-tags">
+        <span class="tag mobile">Mobile-first</span>
+        <span class="tag">Walmart app · web · ChatGPT · Gemini</span>
+        <span class="tag">81% used for availability checks</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (walmart.com)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>walmart.com search bar (limited Sparky surface)</li>
+            <li>Available via Walmart-in-ChatGPT (March 2026)</li>
+            <li>Available via Walmart-in-Gemini</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Search-integrated (not chat-destination)</li>
+            <li>Cross-platform cart sync — adds in ChatGPT show up in walmart.com cart</li>
+            <li>Walmart's own checkout, regardless of where Sparky lives</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (Walmart app)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li><strong>Smiley-face icon, center of bottom navigation</strong> — the most prominent placement of any retailer AI</li>
+            <li>Voice + text input</li>
+            <li>Multimodal coming (image, audio, video)</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Conversational chat with product cards</li>
+            <li>Occasion-based recommendations ("plan a unicorn-themed party")</li>
+            <li>Shopping in context ("what should I wear to the beach?")</li>
+            <li>Step-by-step task guidance with cart-ready tools</li>
+            <li>Meal planning with ingredient cart adds</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Center of bottom nav is the most discoverable AI placement in this report — the opposite of Amazon Rufus's top-left web button. The smiley-face icon is intentionally friendly, not utility-coded.</li>
+          <li>Cross-platform cart sync via Walmart-in-ChatGPT means discovery can start anywhere; checkout stays Walmart's. Architecturally cleaner than ChatGPT Instant Checkout.</li>
+          <li>Marty (advertisers) and Wally (merchants) explicitly extend the agent metaphor across all three Walmart constituencies, not just shoppers.</li>
+          <li>Walmart's own data: 27% of survey respondents prefer AI recommendations to social media influencers (24%). Almost half were "somewhat unlikely or very unlikely" to use an agent for a full shopping trip — Walmart is not assuming its users want full automation.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Home Depot Magic Apron -->
+    <article class="player" id="p-mag">
+      <div class="player-header">
+        <div class="player-num">15</div>
+        <div>
+          <h3 class="player-name">Home Depot Magic Apron</h3>
+          <div class="player-tagline">Home Depot · Google Cloud Gemini · launched Mar 2025 · cross-platform parity</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Home Depot's GenAI suite, built on Google Cloud's Gemini Enterprise for CX. Available on homedepot.com and the Home Depot app from launch. Significantly expanded January 2026 with conversational interface, in-store wayfinding ("which aisle is this in?"), and Pro tools (project takeoffs, complex material orders). Now also surfaces via ChatGPT for catalog discovery.</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web · iOS · Android · ChatGPT</span>
+        <span class="tag">Powered by Google Gemini</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (homedepot.com)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Embedded on millions of product pages</li>
+            <li>Conversational chat surface (Jan 2026 expansion)</li>
+            <li>Pro B2B site (specialized version)</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Product-page review summaries</li>
+            <li>How-to guides with product recommendations</li>
+            <li>Material calculators ("how much grout for 80sqft of glass tile?")</li>
+            <li>Project-based recommendations</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (Home Depot app)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Magic Apron embedded throughout app</li>
+            <li><strong>In-store mode with aisle-level wayfinding</strong> — testing in select stores</li>
+            <li>Voice, text, image input</li>
+            <li>Outdoor Assistant — snap a plant photo for care advice</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Aisle-precise navigation ("aisle 14, bay 7")</li>
+            <li>Image upload for project visualization</li>
+            <li>Real-time local store inventory</li>
+            <li>Magic Apron at point of decision in physical store</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>One of the cleanest cross-platform parity cases in the report — desktop and mobile got Magic Apron simultaneously, and the differentiated mobile features (in-store wayfinding, Outdoor Assistant) sit on top of the shared core rather than replacing it.</li>
+          <li>Built on Google Cloud's Gemini Enterprise for CX rather than rolled in-house — Home Depot bet integration speed beats model proprietary-ness for a vertical-specific use case.</li>
+          <li>The Pro experience is structurally different from DIY (multi-step projects, bulk orders, jobsite delivery) — Magic Apron evolved into separate flows for each.</li>
+          <li>The home-improvement use case suits research on web (kitchen remodel planning) and execution on mobile (in-aisle help), so the cross-surface investment pays off in a way it might not for impulse-purchase categories.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Lowe's Mylow -->
+    <article class="player" id="p-myl">
+      <div class="player-header">
+        <div class="player-num">16</div>
+        <div>
+          <h3 class="player-name">Lowe's Mylow</h3>
+          <div class="player-tagline">Lowe's · OpenAI · launched Mar 2025 · ~1M questions/month · doubles online conversion</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Lowe's AI virtual advisor, built in collaboration with OpenAI (which Lowe's partnered with before the public ChatGPT launch). Available on web and mobile app from launch. Mylow Companion (May 2025) for store associates. Combined ~1 million questions per month. Customers using Mylow convert at roughly 2x the rate of non-users. Spanish-language support added early.</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web · iOS · Android</span>
+        <span class="tag">2x conversion rate</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (lowes.com)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Chat button on website (logged-in users)</li>
+            <li>Linked from main navigation</li>
+            <li>Voice or text input</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Conversational chat with product recommendations</li>
+            <li>Project-based guidance ("how to plant grass seeds")</li>
+            <li>Pulls from 4,000+ home-improvement content articles</li>
+            <li>Pro vs DIY tailoring (Pros get inventory + jobsite delivery focus)</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (Lowe's app)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Linked from main navigation in app</li>
+            <li><strong>Voice-first emphasis</strong> — store associates wanted hands-free input while assisting customers</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>In-app chat with same Mylow capabilities as web</li>
+            <li>Spanish + English voice and text</li>
+            <li>Mylow Companion (separate app for store associates) — 1,700+ stores deployed</li>
+            <li>Apple Vision Pro app — Lowe's Style Studio — for kitchen visualization</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Lowe's partnered with OpenAI before ChatGPT was a public consumer product — one of the earliest retailer AI bets. The team had a head start on prompt engineering and product integration.</li>
+          <li>Mylow Companion (the associate-facing tool) is a structurally different product from Mylow (customer-facing), even though they share a foundation. Voice-first emphasis came from store-floor feedback that associates wouldn't type while helping a customer.</li>
+          <li>Spanish-language voice support was added early because of the bilingual associate and customer base — a localization investment most retailers haven't made.</li>
+          <li>Conversion impact (2x for Mylow users vs non-users) is one of the only public conversion numbers in retailer AI. Most other retailers haven't disclosed.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Target AI -->
+    <article class="player" id="p-tgt">
+      <div class="player-header">
+        <div class="player-num">17</div>
+        <div>
+          <h3 class="player-name">Target AI</h3>
+          <div class="player-tagline">Target · Bullseye Gift Finder + Shopping Assistant + Store Companion · launched Dec 2024</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Target ships two specialized AI tools rather than one general assistant: Bullseye Gift Finder (gen-AI gift recommendations, originally toy-focused, expanded to other occasions) and AI Shopping Assistant (chat for product questions). Both launched December 2024 with cross-platform parity. Plus Store Mode in the Target app for in-store navigation, and Store Companion for associates (deployed 2025-2026). Recently added a controversial "AI Liability Shield" to terms of service.</div>
+      <div class="player-tags">
+        <span class="tag both">Cross-platform</span>
+        <span class="tag">Web · iOS · Android</span>
+        <span class="tag">Two specialized tools</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (target.com)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Bullseye Gift Finder — accessible from holiday/seasonal landing pages</li>
+            <li>AI Shopping Assistant — embedded on owned-brand product pages</li>
+            <li>Search bar surfaces AI suggestions</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Filter-driven gift recommendations (age, hobbies, brands)</li>
+            <li>Real-time generation of gift suggestions from Target's catalog</li>
+            <li>Product Q&amp;A on owned-brand pages ("will this shirt shrink?")</li>
+            <li>Holiday-themed seasonal extensions (Valentine's, Mother's Day)</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (Target app)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Bullseye Gift Finder + Shopping Assistant in app</li>
+            <li><strong>Store Mode</strong> — auto-activates on entering a Target store</li>
+            <li>"Find Bullseye" gamified in-store hunt for the mascot</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Same AI tools as web</li>
+            <li>Store Mode: smart navigation through aisles</li>
+            <li>Mascot-hunt with sticker reward at checkout</li>
+            <li>Store Companion: AI for associates (sales floor devices)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>The two-specialized-tools approach is a deliberate scoping bet — rather than ship a Rufus-style do-everything assistant, Target picked the highest-value moments (gift discovery, owned-brand product questions) and built focused tools for each.</li>
+          <li>Bullseye Gift Finder's filter UI (age + hobby + brand) is notably constrained — by design. The team bet structured input would convert better than freeform chat for the gift use case.</li>
+          <li>The "AI Liability Shield" in terms of service (added 2026) explicitly disclaims responsibility for AI mistakes — a more aggressive legal stance than other retailers have publicly taken. Whether the disclaimer holds up under specific failure cases is unresolved.</li>
+          <li>Store Companion (associate-facing) was rolled out to nearly 2,000 stores — among the larger associate-AI deployments alongside Lowe's.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Ask Instacart -->
+    <article class="player" id="p-ins">
+      <div class="player-header">
+        <div class="player-num">18</div>
+        <div>
+          <h3 class="player-name">Ask Instacart</h3>
+          <div class="player-tagline">Instacart · OpenAI ChatGPT API · launched May 2023 · one of the earliest retailer AIs</div>
+        </div>
+      </div>
+      <div class="player-snapshot">Among the earliest retailer AI launches anywhere — May 31, 2023, predating Rufus by nine months. ChatGPT-powered grocery assistant embedded directly in the Instacart app's search bar. Specialized to food and grocery only (a deliberate scoping choice). Catalog covers ~1B shoppable items across 80,000+ retail partner locations. Plus Instacart plugin for ChatGPT (March 2023 — even earlier).</div>
+      <div class="player-tags">
+        <span class="tag mobile">Mobile-first</span>
+        <span class="tag">Instacart app · ChatGPT plugin</span>
+        <span class="tag">First-mover · May 2023</span>
+      </div>
+
+      <div class="player-grid">
+        <div class="platform">
+          <div class="platform-label web-label"><span class="swatch"></span>Web (instacart.com)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li>Web search has limited AI assist</li>
+            <li>Instacart plugin for ChatGPT — predates the in-app feature</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Web is secondary to the app for discovery</li>
+            <li>Instacart-in-ChatGPT lets ChatGPT users compose grocery orders in natural language with Instacart fulfillment</li>
+          </ul>
+        </div>
+        <div class="platform">
+          <div class="platform-label mobile-label"><span class="swatch"></span>Mobile (Instacart app)</div>
+          <h4>Entry points</h4>
+          <ul>
+            <li><strong>Embedded directly in the main search bar</strong> — always visible, not a separate tab</li>
+            <li>Voice activation</li>
+            <li>Personalized question prompts based on shopping history</li>
+          </ul>
+          <h4>UI elements</h4>
+          <ul>
+            <li>Conversational refinement in search ("What's similar to salmon?")</li>
+            <li>Recipe-to-cart conversion</li>
+            <li>Dietary attribute filtering ("dairy-free snacks for kids")</li>
+            <li>Cooking technique guidance with ingredients</li>
+            <li>Specialized model — only food/grocery questions, refuses off-topic</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h4>Notable design decisions</h4>
+        <ul>
+          <li>Embedding AI in the search bar (rather than as a separate chat button or tab) is the cleanest IA pattern in the retailer-AI space. It treats AI as a search upgrade, not a parallel surface.</li>
+          <li>The ChatGPT plugin came two months before the in-app feature — Instacart was one of the first retailers to bet that distribution through AI platforms (ChatGPT) mattered more than building a parallel surface. That bet looks correct in 2026 retrospect.</li>
+          <li>Specialized scope (food/grocery only) is a defensive design choice — refusing off-topic queries reduces hallucination risk and keeps the trust narrow but solid. Some retailers have since copied this pattern.</li>
+          <li>Voice activation was a launch feature, not an add-on. Grocery use cases ("what should I make for a Memorial Day BBQ?") are voice-friendly in ways apparel and electronics aren't.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- 07 PATTERNS -->
+<section id="patterns">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Six <em>patterns</em></h2>
+    </div>
+    <p class="section-intro">Stepping back from individual players — these are the cross-cutting structural patterns that explain the whole industry.</p>
+
+    <div class="pattern">
+      <div class="pattern-num">01</div>
+      <div class="pattern-body">
+        <h3>Web-only entry-point patterns</h3>
+        <p>These exist on web because of OS / form factor constraints, and have no clean mobile equivalent.</p>
+        <table class="pattern-table">
+          <thead><tr><th>Pattern</th><th>Players</th></tr></thead>
+          <tbody>
+            <tr><td>Browser extension overlay button</td><td>Phia, Klarna, Honey at checkout</td></tr>
+            <tr><td>Sidebar chat docked beside page</td><td>Claude in Chrome, Comet, Atlas, Edge Copilot, Gemini in Chrome</td></tr>
+            <tr><td>Address bar / omnibox as chatbot</td><td>Atlas, Comet, Chrome (Gemini)</td></tr>
+            <tr><td>Page-level highlight-to-ask</td><td>Atlas, Claude in Chrome</td></tr>
+            <tr><td>Multi-tab cross-referencing</td><td>Atlas, Comet, Claude in Chrome, Chrome AI Mode</td></tr>
+            <tr><td>Universal "Shopping" tab in results</td><td>Perplexity, Google AI Mode</td></tr>
+            <tr><td>Right-side product detail panel</td><td>ChatGPT, Perplexity, Shop.app split-screen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="pattern-num">02</div>
+      <div class="pattern-body">
+        <h3>Mobile-only entry-point patterns</h3>
+        <p>These leverage the phone's hardware and OS in ways desktop can't.</p>
+        <table class="pattern-table">
+          <thead><tr><th>Pattern</th><th>Players</th></tr></thead>
+          <tbody>
+            <tr><td>Live camera + voice</td><td>ChatGPT, Copilot Vision, Gemini Live</td></tr>
+            <tr><td>Snap to Shop / Lens</td><td>Perplexity, Klarna, Rufus, Daydream, Phia</td></tr>
+            <tr><td>Apple Visual Intelligence</td><td>Daydream</td></tr>
+            <tr><td>Screenshot from social → shop</td><td>Daydream, Phia</td></tr>
+            <tr><td>Barcode scanner</td><td>Klarna</td></tr>
+            <tr><td>Default OS assistant</td><td>Gemini on Android, ChatGPT via Siri</td></tr>
+            <tr><td>WhatsApp messaging</td><td>ChatGPT, Copilot</td></tr>
+            <tr><td>Push / biometric checkout</td><td>All players</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="pattern-num">03</div>
+      <div class="pattern-body">
+        <h3>UI elements that web enables, mobile compresses</h3>
+        <p>These exist on both, but with meaningful quality loss on mobile.</p>
+        <table class="pattern-table">
+          <thead><tr><th>Element</th><th>Compression</th></tr></thead>
+          <tbody>
+            <tr><td>Comparison table</td><td>Full-width dense → stacked / horizontal scroll</td></tr>
+            <tr><td>Product detail view</td><td>Right-side sidebar → bottom sheet</td></tr>
+            <tr><td>Citation source</td><td>Hover preview → tap-only</td></tr>
+            <tr><td>Brand directory</td><td>Editorial grid → single-column scroll</td></tr>
+            <tr><td>Wishlist / saved items</td><td>Multi-column dashboard → tab-based card list</td></tr>
+            <tr><td>Chat thread + product feed</td><td>Split-screen → stacked sequential</td></tr>
+            <tr><td>Tab groups</td><td>Native paradigm → N/A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="pattern-num">04</div>
+      <div class="pattern-body">
+        <h3>Strategic bets per player</h3>
+        <p>A simplified read of what each player thinks the "correct" product is.</p>
+        <table class="pattern-table">
+          <thead><tr><th>Player</th><th>The bet</th></tr></thead>
+          <tbody>
+            <tr><td>ChatGPT</td><td>Discovery + research, merchants handle checkout</td></tr>
+            <tr><td>Perplexity / Comet</td><td>Vertical multi-tab agentic browsing</td></tr>
+            <tr><td>Gemini / AI Mode</td><td>Defend Search; embed AI shopping in existing UX</td></tr>
+            <tr><td>Amazon Rufus</td><td>Lock retention inside Amazon; Buy For Me extends off-Amazon</td></tr>
+            <tr><td>MS Copilot</td><td>Embed in productivity (Edge, M365); shopping incidental</td></tr>
+            <tr><td>Claude in Chrome</td><td>Be the agent everyone trusts; safety-first</td></tr>
+            <tr><td>Daydream</td><td>Vertical specialization (fashion); 20% commission</td></tr>
+            <tr><td>Phia</td><td>Win the "should I buy this here?" moment</td></tr>
+            <tr><td>Klarna</td><td>Discovery → financing flywheel via payment rails</td></tr>
+            <tr><td>Honey</td><td>AI-agnostic infrastructure under any AI chat</td></tr>
+            <tr><td>Shop.app</td><td>Shopify-only DTC discovery destination</td></tr>
+            <tr><td>Atlas</td><td>Agentic browser with cross-session memory</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="pattern-num">05</div>
+      <div class="pattern-body">
+        <h3>Monetization tensions</h3>
+        <p>Every player picks a different monetization, and it deeply shapes the product. The contested question: when AI says "best X," is the answer the answer, or the answer plus paid placements?</p>
+        <table class="pattern-table">
+          <thead><tr><th>Player</th><th>Revenue model</th></tr></thead>
+          <tbody>
+            <tr><td>OpenAI</td><td>Subscription + small merchant fees on Instant Checkout</td></tr>
+            <tr><td>Perplexity</td><td>Pro/Max subscription + sponsored questions (separate)</td></tr>
+            <tr><td>Google</td><td>Ads + agentic checkout fees; Direct Offers is paid placement</td></tr>
+            <tr><td>Amazon</td><td>Sponsored listings; Rufus links to search results to preserve them</td></tr>
+            <tr><td>Daydream</td><td>20% commission per sale (no ads — explicit anti-ad stance)</td></tr>
+            <tr><td>Phia</td><td>Affiliate</td></tr>
+            <tr><td>Klarna</td><td>Payment rails + small affiliate</td></tr>
+            <tr><td>Honey</td><td>Affiliate + PayPal Rewards</td></tr>
+            <tr><td>Anthropic</td><td>Subscription</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="pattern-num">06</div>
+      <div class="pattern-body">
+        <h3>The agentic checkout wave</h3>
+        <p>Three layers of agentic checkout are now shipping or imminent. Almost no one does all three. The category hasn't picked a winner.</p>
+        <table class="pattern-table">
+          <thead><tr><th>Architecture</th><th>Players</th></tr></thead>
+          <tbody>
+            <tr><td>In-chat checkout</td><td>ChatGPT (deprecated), Perplexity, Klarna, Shop, Walmart-in-Gemini</td></tr>
+            <tr><td>Browser-agent form-fill</td><td>Comet, Atlas, Edge, Claude in Chrome</td></tr>
+            <tr><td>Conditional / price-trigger</td><td>Google, Amazon scheduled actions</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 20px; font-size: 14px; color: var(--muted);">Key UX questions emerging: How does AI ask for purchase approval? Where does liability live when an agent buys the wrong thing? How does a merchant know it's an AI agent buying vs a human?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 AGENTIC HORIZON -->
+<section id="agentic">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">The agentic <em>horizon</em></h2>
+    </div>
+    <p class="section-intro">This report has used "web vs mobile" as the primary axis because the data tells a clean story along it. But the real surfaces are five, not two — and the difference between them matters more as the industry shifts toward agentic AI. Today's features are scaffolding for tomorrow's autonomous agents. Teams that design for the right end-state will have a much smaller retrofit problem in 18 months.</p>
+
+    <h3 class="subhead">Five surfaces, <em>not two</em></h3>
+    <p class="subhead-intro">Browser and app aren't the only axis. Each surface has distinct affordances, constraints, and trajectory toward agency — and the difference between mobile browser and native mobile app is as large as the difference between any two unrelated products in this report.</p>
+
+    <div class="surfaces-list">
+
+      <div class="surface">
+        <div class="surface-num">01</div>
+        <div class="surface-body">
+          <h3>Desktop browser</h3>
+          <div class="surface-tag">Chrome · Safari · Firefox · Edge</div>
+          <p><strong>Today.</strong> The default surface for deliberate research. Multi-tab synthesis, hover citations, full keyboard input, large screen for comparison tables. The AI shows up as a sidebar (Edge), an extension overlay (Phia, Honey), or as a destination (chatgpt.com, perplexity.ai). High information density per page.</p>
+          <p><strong>Constraints.</strong> User must invoke. AI advises but doesn't act. Bound to whatever the page exposes via DOM. No camera, no voice as primary input, no push.</p>
+          <div class="horizon"><span class="horizon-label">Agentic trajectory</span>Dissolves into the AI browser. The address bar becomes the chat input; the browser itself becomes the agent that acts on behalf of the user.</div>
+        </div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-num">02</div>
+        <div class="surface-body">
+          <h3>Native mobile app</h3>
+          <div class="surface-tag">iOS · Android</div>
+          <p><strong>Today.</strong> Where camera, voice, and push notifications live. OS integrations (Apple Visual Intelligence, default Android assistant, Siri, Lens) make the phone a context-aware capture device. Discovery feeds and inspiration capture are mobile-native behaviors with no good desktop equivalent. Highest engagement-per-session of any surface.</p>
+          <p><strong>Constraints.</strong> Sandboxed; can't see other apps' content. Push permissions decay over time. Camera and voice require explicit OS grants. Limited multi-tasking. Distribution gated by app stores.</p>
+          <div class="horizon"><span class="horizon-label">Agentic trajectory</span>Voice and camera become the primary entry. AI runs in background, surfaces just-in-time. OS-level integration deepens — the phone's assistant becomes the agent, with apps providing capabilities through standard interfaces.</div>
+        </div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-num">03</div>
+        <div class="surface-body">
+          <h3>Mobile browser</h3>
+          <div class="surface-tag">Mobile Safari · Mobile Chrome</div>
+          <p><strong>Today.</strong> A compressed version of the desktop web. Most AI shopping experiences here are degraded versions of their desktop counterparts — comparison tables horizontal-scroll, sidebars collapse into hamburger menus, multi-tab synthesis disappears entirely. Nobody's first choice; everybody's secondary.</p>
+          <p><strong>Constraints.</strong> Fewer entry points than apps. No push without explicit grant. Limited camera. Slower context switching than native. Easy to abandon mid-task.</p>
+          <div class="horizon"><span class="horizon-label">Agentic trajectory</span>Increasingly vestigial. Apps win for native experiences; AI browsers win for research; browser extensions win for in-flow shopping. Most users who land here will be redirected. Don't over-invest in feature parity.</div>
+        </div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-num">04</div>
+        <div class="surface-body">
+          <h3>Desktop AI browser</h3>
+          <div class="surface-tag">Comet · Atlas · Edge · Arc · Claude in Chrome</div>
+          <p><strong>Today.</strong> Browser-as-platform with AI built into the chrome. The address bar becomes a chat input. Full browser context — open tabs, cookies, sessions — is available to the agent. Cross-tab synthesis, agentic form-fill, and pre-approved per-site actions. The newest surface in this report and the fastest-evolving.</p>
+          <p><strong>Constraints.</strong> Switching cost from existing browsers (though Chromium imports help). Trust questions around agentic action — Amazon sued Perplexity over Comet acting as the user. Most don't ship to mobile yet. Privacy permissions are the most invasive in the space.</p>
+          <div class="horizon"><span class="horizon-label">Agentic trajectory</span>Becomes the operating layer for personal commerce. The browser itself acts as the user, with logged-in sessions and stored payment, executing tasks the user delegates. The category will consolidate around 2-3 winners.</div>
+        </div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-num">05</div>
+        <div class="surface-body">
+          <h3>Browser extension</h3>
+          <div class="surface-tag">Chrome · Safari · Firefox · Edge extensions</div>
+          <p><strong>Today.</strong> Travels with the user across all sites. Auto-pop at checkout (Honey, Klarna), floating overlays on retail sites (Phia, Claude in Chrome), pre-installed loyalty rails. The single most leveraged surface in the space — a button on 40,000 retailers' sites is unmatchable on mobile, and the extension model works for any merchant without integration.</p>
+          <p><strong>Constraints.</strong> Desktop only. Privacy permissions increasingly scrutinized after Phia's HTML-logging scandal. Subject to platform whim — Manifest V3 changes broke many ad-blockers and could break shopping extensions next. Trust failures are catastrophic and category-resetting.</p>
+          <div class="horizon"><span class="horizon-label">Agentic trajectory</span>Becomes the agent that travels with the user. Phia's "Should I Buy This?" evolves into "Buy this if it meets my criteria, alert me otherwise." The extension is the most agent-ready surface today; least-disrupted by the agentic transition.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="surfaces-future">Beyond these five, three more surfaces are coming online: voice-first ambient interfaces (smart speakers, watches, AirPods with Apple Intelligence), AR overlays (Vision Pro, Ray-Ban Meta, Android XR), and OS-level AI integration that supersedes individual apps (Apple Intelligence, Android equivalents). None has a defined feature floor yet; all should be on a 12-month watchlist. Teams designing for one surface today should architect their intent layer to be portable to surfaces that don't exist yet.</p>
+
+    <h3 class="subhead">The same feature, <em>five different shapes</em></h3>
+    <p class="subhead-intro">Here's what "agentic checkout" — the marquee feature of the next two years — actually looks like on each surface today. The same intent carries entirely different architectures, integrations, and trust models depending on where it lives.</p>
+
+    <div class="fas-table">
+      <div class="fas-row">
+        <div class="fas-surface">Desktop browser</div>
+        <div class="fas-cell">User clicks Buy in chat. Opens the merchant's own checkout in a new tab; user completes manually. <strong>Discovery in chat, fulfillment on merchant.</strong> Where ChatGPT pivoted to in March 2026 after Instant Checkout proved infeasible at scale.</div>
+      </div>
+      <div class="fas-row">
+        <div class="fas-surface">Native mobile app</div>
+        <div class="fas-cell">Bottom sheet appears with retailer options and stored payment. One tap with biometric confirmation. <strong>Apple Pay or Google Pay handles the rail.</strong> The cleanest checkout UX of any surface, and the highest-conversion. Hardest to retrofit.</div>
+      </div>
+      <div class="fas-row">
+        <div class="fas-surface">Mobile browser</div>
+        <div class="fas-cell">Hands off to the merchant's mobile checkout, often clunky. <strong>The weakest checkout surface.</strong> Most users who start here finish in an app or abandon mid-flow. Optimize to redirect, not to retain.</div>
+      </div>
+      <div class="fas-row">
+        <div class="fas-surface">Desktop AI browser</div>
+        <div class="fas-cell">The agent navigates to the merchant site as the logged-in user, fills the cart, fills the checkout form, pauses for confirmation. <strong>Universal — works on any merchant without integration.</strong> Legally ambiguous; subject to active litigation.</div>
+      </div>
+      <div class="fas-row">
+        <div class="fas-surface">Browser extension</div>
+        <div class="fas-cell">Auto-pops at the merchant's checkout page; applies coupons, suggests BNPL, generates virtual cards. <strong>Adjacent to checkout, not running it.</strong> Honey and Klarna own this pattern; it's robust because it doesn't claim to BE checkout.</div>
+      </div>
+    </div>
+
+    <p class="fas-note">A team building "agentic checkout" without picking a surface is building five different products. Pick the surface, then design the architecture that fits.</p>
+
+    <h3 class="subhead">Three stages of <em>agency</em></h3>
+    <p class="subhead-intro">Every player in this report sits at one of three stages on the path to autonomous AI commerce. The transition between stages — not the features within them — is where most teams will fail.</p>
+
+    <div class="stages">
+      <div class="stage">
+        <div class="stage-label">Stage 01 · Today</div>
+        <div class="stage-name">Assist</div>
+        <p class="stage-desc">AI helps you research, compare, and decide. The user executes the action. No money moves without a human click. Trust is established through citations and source links.</p>
+        <div class="stage-examples">ChatGPT shopping research · Perplexity recommendations · Claude in Chrome · most of today's market</div>
+      </div>
+      <div class="stage">
+        <div class="stage-label">Stage 02 · Emerging</div>
+        <div class="stage-name">Delegate</div>
+        <p class="stage-desc">AI executes actions with explicit user confirmation. Browser-agent form-fill, in-chat checkout, per-action approval flows. Trust is established through confirmation gradients and audit trails.</p>
+        <div class="stage-examples">Comet Agent · Atlas Agent Mode · Google price-track-and-buy · Amazon Scheduled Actions</div>
+      </div>
+      <div class="stage">
+        <div class="stage-label">Stage 03 · Horizon</div>
+        <div class="stage-name">Autonomous</div>
+        <p class="stage-desc">AI acts within pre-set rules. No per-action confirmation. The personal AI becomes a financial agent for everyday spending. Trust is established through inspectability and reversibility.</p>
+        <div class="stage-examples">Conditional commerce expanded · ambient AI agents · trust frameworks settled · 1-3 year horizon</div>
+      </div>
+    </div>
+
+    <p style="margin-bottom: 56px;">Features that work in Stage 01 — clean comparison tables, hover citations, well-formatted product cards — don't help in Stage 02, where users want confirmation flows, audit trails, and clear control surfaces. In Stage 03, even confirmation flows become friction the user has rejected. <strong>Each stage requires a different product, not just different features.</strong> Teams building today need to know which stage they're optimizing for and which they'll evolve toward — and the cheapest time to make architectural choices that survive all three is right now, before user expectations are locked in.</p>
+
+    <h3 class="subhead">Future-proofing <em>principles</em></h3>
+    <p class="subhead-intro">Seven design decisions today's teams should make with the agentic end-state in mind. Each is cheap to do today and expensive to retrofit in 18 months.</p>
+
+    <div class="rec">
+      <div class="rec-num">01</div>
+      <div class="rec-body">
+        <h3>Build the memory layer first, not the chat layer</h3>
+        <p>Today, account memory tracks preferences for personalization. In the agentic future, memory becomes the agent's mandate — "buy what fits this profile when conditions are met." Schema-first memory design, portable across surfaces, beats chat-first design every time. The chat is a UI; memory is the architecture.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">02</div>
+      <div class="rec-body">
+        <h3>Decouple intent from interface</h3>
+        <p>Today, intent comes from a chat box. In the agentic future, it comes from voice, camera, calendar, location, and ambient signals. Build an intent layer above the UI so different surfaces can express the same intent system. The chat box is a stand-in, not the architecture — the team that conflates them ships a chat product, not an AI commerce product.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">03</div>
+      <div class="rec-body">
+        <h3>Plan for confirmation gradients, not confirmation buttons</h3>
+        <p>Different actions deserve different confirmation strength — a $5 reorder shouldn't carry the same friction as a $500 first purchase. Design a confirmation framework with pre-approval, per-action, and never-confirm tiers. Hard-code "always confirm" only for the destructive minority. The team that ships one button for every confirmation will have to re-architect on the road to Stage 02.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">04</div>
+      <div class="rec-body">
+        <h3>Architect every action for inspectability</h3>
+        <p>Citations and source links are the Stage 01 trust signals. Stage 02 needs audit trails ("here's what the agent considered"), why-it-bought reasoning ("you set this rule, this product matched, here's the alternative we rejected"), and dispute resolution. Build inspectable actions from day one — retrofitting transparency is much harder than retrofitting features.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">05</div>
+      <div class="rec-body">
+        <h3>Build the kill switch before the second feature</h3>
+        <p>"Stop the agent" must work at every level — single action, today's spending, all spending, full account. Pause / undo / dispute as v1 features, not v2. The trust failure that will reset this category will be an agent that bought something and couldn't be stopped. The team that ships kill switches before features will be the one users trust when that day comes.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">06</div>
+      <div class="rec-body">
+        <h3>Make merchant identification explicit from day one</h3>
+        <p>Browser agents today disguise themselves as users; this is the legally ambiguous middle that Amazon is litigating against Perplexity over. The future is explicit agent identification — agentic-channel headers, merchant-set rates for AI traffic, regulatory disclosure. Build the identification path from day one, even if you're not legally required to today. The team that gets caught laundering AI traffic as human traffic will lose its merchant relationships overnight.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">07</div>
+      <div class="rec-body">
+        <h3>Avoid surface lock-in</h3>
+        <p>Today, most products are mobile-app-first or extension-only or browser-only. Tomorrow, the user starts a query on their watch, refines it on their phone, hands off to glasses, finishes on desktop. Build continuity hooks — same memory, same wishlist, same chat thread, same agent state — across surfaces from v1. It's much cheaper than reuniting fragmented state later, and the surfaces that don't exist yet will assume continuity from the ones that do.</p>
+      </div>
+    </div>
+
+    <div class="pullquote">The product that wins isn't the one with the most features today — it's the one whose architecture survives the agentic transition.</div>
+
+  </div>
+</section>
+
+<!-- 09 RECOMMENDATIONS -->
+<section id="recs">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">For <em>builders</em></h2>
+    </div>
+    <p class="section-intro">If you're building in this space, the data above suggests eight specific moves.</p>
+
+    <div class="rec">
+      <div class="rec-num">01</div>
+      <div class="rec-body">
+        <h3>Pick a contextual entry point that doesn't require the user to think</h3>
+        <p>The best products auto-detect intent (ChatGPT, Perplexity) or show up at the right moment (Phia, Honey, Klarna). Amazon Rufus's web disaster — top-left chat button no one noticed — is the cautionary tale.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">02</div>
+      <div class="rec-body">
+        <h3>Design for both surfaces but optimize each for what it's good at</h3>
+        <p>Mobile owns inspiration capture (camera, screenshots, voice in the wild). Web owns deliberate research (comparison tables, multi-tab, dashboards). Sync via cloud, but don't pretend either is the other.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">03</div>
+      <div class="rec-body">
+        <h3>Comparison tables are the highest-value visual output</h3>
+        <p>Every player converged on this. It's the AI-shopping equivalent of "blue links" — the canonical artifact of the format.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">04</div>
+      <div class="rec-body">
+        <h3>Plan for at least three modes of agentic checkout</h3>
+        <p>Always-confirm (safest, clunky), pre-approved (smoother, riskier), conditional (price drop). Define your stance early — it shapes everything downstream.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">05</div>
+      <div class="rec-body">
+        <h3>Memory is structural</h3>
+        <p>Account-level memory is now table stakes. The question is whether you have unique signal — Daydream's Style Passport, Rufus's Amazon graph, Klarna's payment history. Build for proprietary memory you can defend.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">06</div>
+      <div class="rec-body">
+        <h3>Pick your monetization stance carefully</h3>
+        <p>The strongest user trust signal is "results are the results" (Perplexity, Daydream, Anthropic) — but it's the hardest path to revenue scale. Google is openly betting users will tolerate disclosed paid placements; that bet is still unproven for AI shopping.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">07</div>
+      <div class="rec-body">
+        <h3>Browser extensions are leverage you can't match natively on mobile</h3>
+        <p>Phia's button on 40,000 sites; Klarna and Honey at checkout. iOS/Android sandboxes will not let you replicate this. If you're building cross-platform, the extension is your trump card on desktop.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-num">08</div>
+      <div class="rec-body">
+        <h3>Privacy will become the differentiator</h3>
+        <p>Phia's HTML-logging scandal, Comet/Atlas DOM-level access, browser memory persistence — all fragile. The first major breach in this space will reset user trust. Build with strict whitelists and least-privilege from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <h3>Methodology &amp; sources</h3>
+    <p>This teardown is based on hands-on use of every product, vendor documentation (OpenAI, Anthropic, Google, Perplexity, Amazon, Klarna, PayPal, Daydream, Phia, Microsoft, Shopify), and reporting from CNBC, TechCrunch, Bloomberg, Fortune, Fast Company, Modern Retail, Retail Dive, The Decoder, Search Engine Land, and Axios.</p>
+    <p>Feature support classifications draw on Nielsen Norman Group UX research, Chrome Web Store and App Store listings, PR releases, security research from NowSecure and Aikido Security, and developer documentation. Where vendors have shipped multiple products on the same platform (e.g., Gemini app vs AI Mode in Search vs Gemini in Chrome), each surface is evaluated independently.</p>
+    <p>"Web" includes browser extensions and AI browsers; "mobile" includes both iOS and Android native apps and mobile-web access. A feature is marked "supported" if it ships in at least one production region, even if rollout is partial.</p>
+    <div class="footer-meta">
+      <span>The AI Shopping Race · Vol 01 / Issue 01</span>
+      <span>May 2026 · 13 players · 26 features</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// CHART
+const features = [
+  ['Browser sidebar on any page', 8, 0],
+  ['Hover citation previews', 8, 0],
+  ['Multi-tab synthesis', 5, 0],
+  ['Highlight-to-ask any text', 5, 0],
+  ['Address bar / omnibox AI', 4, 0],
+  ['Auto-pop at checkout', 4, 0],
+  ['Agentic checkout (form-fill)', 5, 0],
+  ['Cross-tab agent execution', 4, 1],
+  ['Coupon auto-apply', 3, 1],
+  ['Floating overlay on retail sites', 3, 1],
+  ['Side-by-side product detail panel', 8, 4],
+  ['Comparison tables full-width', 12, 8],
+  ['Chat composer / text input', 13, 13],
+  ['Account memory', 11, 11],
+  ['Wishlists / saved items', 12, 12],
+  ['Image upload', 11, 13],
+  ['In-chat checkout', 6, 6],
+  ['Discover / personalized feed', 6, 9],
+  ['Voice input', 10, 13],
+  ['Conditional / price-trigger checkout', 2, 3],
+  ['WhatsApp / SMS messaging', 1, 3],
+  ['Default OS assistant integration', 0, 4],
+  ['Live camera input', 0, 9],
+  ['Apple Visual Intelligence', 0, 2],
+  ['Barcode scanner', 0, 2],
+  ['Push notifications', 0, 13]
+];
+
+new Chart(document.getElementById('adoption-chart'), {
+  type: 'bar',
+  data: {
+    labels: features.map(f => f[0]),
+    datasets: [
+      { label: 'Web', data: features.map(f => f[1]), backgroundColor: '#1f3a5f', borderRadius: 0, barPercentage: 0.85, categoryPercentage: 0.9 },
+      { label: 'Mobile', data: features.map(f => f[2]), backgroundColor: '#b54420', borderRadius: 0, barPercentage: 0.85, categoryPercentage: 0.9 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.x + ' / 13 players' } } },
+    scales: {
+      x: { beginAtZero: true, max: 13, ticks: { stepSize: 1, color: '#6b675d', font: { size: 10, family: 'IBM Plex Mono' } }, grid: { color: 'rgba(107,103,93,0.12)' } },
+      y: { ticks: { color: '#1a1814', font: { size: 11, family: 'IBM Plex Sans' }, autoSkip: false }, grid: { display: false } }
+    }
+  }
+});
+
+// MATRIX
+(function() {
+  const players = [
+    {id:'gpt',  short:'GPT'},
+    {id:'pplx', short:'Pplx'},
+    {id:'cmt',  short:'Cmt'},
+    {id:'atl',  short:'Atl'},
+    {id:'gmn',  short:'Gmn'},
+    {id:'rfs',  short:'Rfs'},
+    {id:'dd',   short:'DD'},
+    {id:'pha',  short:'Pha'},
+    {id:'klr',  short:'Klr'},
+    {id:'hny',  short:'Hny'},
+    {id:'ms',   short:'MS'},
+    {id:'shp',  short:'Shp'},
+    {id:'cld',  short:'Cld'}
+  ];
+
+  const matrixFeatures = [
+    {cat:'entry', name:'Chat composer / text input',     s:['b','b','b','w','b','b','b','0','b','0','b','b','w']},
+    {cat:'entry', name:'Voice input',                     s:['b','b','b','0','b','m','b','0','m','0','b','0','0']},
+    {cat:'entry', name:'Image upload',                    s:['b','b','b','w','b','m','b','m','b','0','b','0','0']},
+    {cat:'entry', name:'Live camera input',               s:['m','m','m','0','m','m','m','m','m','0','m','0','0']},
+    {cat:'entry', name:'Browser sidebar',                 s:['0','0','b','w','w','w','0','0','0','0','w','0','w']},
+    {cat:'entry', name:'Address bar / omnibox AI',        s:['0','0','w','w','w','0','0','0','0','0','0','0','0']},
+    {cat:'entry', name:'Highlight-to-ask',                s:['0','0','w','w','0','0','0','0','0','0','0','0','w']},
+    {cat:'entry', name:'Floating overlay (retail sites)', s:['0','0','0','0','0','0','0','w','0','w','0','0','0']},
+    {cat:'entry', name:'Auto-pop at checkout',            s:['0','0','0','0','0','0','0','0','w','w','0','w','0']},
+    {cat:'entry', name:'WhatsApp / SMS messaging',        s:['m','0','0','0','0','0','0','0','0','0','b','0','0']},
+    {cat:'entry', name:'Default OS assistant',            s:['m','0','0','0','m','0','0','0','0','0','0','0','0']},
+    {cat:'entry', name:'Apple Visual Intelligence',       s:['0','0','0','0','0','0','m','0','0','0','0','0','0']},
+    {cat:'entry', name:'Barcode scanner',                 s:['0','0','0','0','m','0','0','0','m','0','0','0','0']},
+    {cat:'ui',    name:'Comparison tables full-width',    s:['b','b','w','w','b','b','b','b','b','w','b','w','w']},
+    {cat:'ui',    name:'Side-by-side product detail',     s:['b','b','w','w','b','b','b','b','b','w','w','w','0']},
+    {cat:'ui',    name:'Discover / personalized feed',    s:['0','b','0','0','b','b','m','m','m','m','0','b','0']},
+    {cat:'ui',    name:'Hover citation previews',         s:['w','w','w','w','w','0','0','0','0','0','0','0','0']},
+    {cat:'ui',    name:'Universal Shopping tab',          s:['0','b','0','0','w','0','0','0','0','0','0','0','0']},
+    {cat:'action',name:'In-chat checkout',                s:['b','b','w','w','b','b','0','0','b','0','0','b','0']},
+    {cat:'action',name:'Agentic form-fill checkout',      s:['0','0','w','w','w','0','0','0','0','0','w','0','w']},
+    {cat:'action',name:'Conditional / price-trigger buy', s:['0','0','0','0','b','m','0','0','0','0','0','0','0']},
+    {cat:'action',name:'Multi-tab synthesis',             s:['0','0','w','w','w','0','0','0','0','0','w','0','w']},
+    {cat:'action',name:'Coupon auto-apply',               s:['0','0','0','0','0','0','0','0','w','w','0','0','0']},
+    {cat:'persist',name:'Account memory',                 s:['b','b','w','w','b','b','b','b','b','b','b','b','w']},
+    {cat:'persist',name:'Wishlists / saved items',        s:['b','b','0','0','b','b','b','b','b','b','0','b','0']},
+    {cat:'persist',name:'Push notifications',             s:['m','m','0','0','m','m','m','m','m','m','m','m','0']}
+  ];
+
+  const grid = document.getElementById('matrix-grid');
+  const html = [];
+  html.push('<div class="matrix-header matrix-header-spacer"></div>');
+  players.forEach(p => html.push('<div class="matrix-header matrix-header-cell">' + p.short + '</div>'));
+  let lastCat = '';
+  const catNames = {entry:'Entry points', ui:'UI elements', action:'Action capabilities', persist:'Persistence'};
+  matrixFeatures.forEach((f, i) => {
+    if (f.cat !== lastCat) {
+      html.push('<div class="matrix-cat-row" data-cat-row="' + f.cat + '">' + catNames[f.cat] + '</div>');
+      lastCat = f.cat;
+    }
+    html.push('<div class="matrix-feat-label matrix-row" data-cat="' + f.cat + '">' + f.name + '</div>');
+    f.s.forEach((sup, idx) => {
+      const w = (sup === 'w' || sup === 'b') ? 'on-w' : '';
+      const m = (sup === 'm' || sup === 'b') ? 'on-m' : '';
+      const labels = {w:'Web only', m:'Mobile only', b:'Both', '0':'Not supported'};
+      html.push('<div class="matrix-cell matrix-row" data-cat="' + f.cat + '" title="' + players[idx].short + ' · ' + f.name + ' · ' + labels[sup] + '"><div class="matrix-bar"><div class="matrix-seg ' + w + '"></div><div class="matrix-seg ' + m + '"></div></div></div>');
+    });
+  });
+  grid.innerHTML = html.join('');
+
+  document.getElementById('matrix-filters').addEventListener('click', e => {
+    const btn = e.target.closest('.matrix-btn');
+    if (!btn) return;
+    document.querySelectorAll('.matrix-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.matrix-row').forEach(el => {
+      el.classList.toggle('hidden', cat !== 'all' && el.dataset.cat !== cat);
+    });
+    document.querySelectorAll('[data-cat-row]').forEach(el => {
+      el.classList.toggle('hidden', cat !== 'all' && el.dataset.catRow !== cat);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
